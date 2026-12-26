@@ -1,0 +1,13 @@
+target/
+node_modules/
+dist/
+test_snapshots/
+.stellar/
+.env
+.env.*
+!.env.example
+*.local.json
+.DS_Store
+deployments/local.json
+evidence/local-demo.json
+art/out/
