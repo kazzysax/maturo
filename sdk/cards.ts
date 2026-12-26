@@ -217,16 +217,8 @@ export class CardApp {
   }
 
   /** Collects cash the fund has paid out and sends it on. Anyone may. */
-  async advance(who: Keypair, id: number, tries = 3): Promise<Receipt<State>> {
-    try {
-      return await this.chain.call<State>(who, this.at.cards, 'advance', arg.u64(id))
-    } catch (error) {
-      // The fund's cash can become ready between the dry run and the real run. The dry
-      // run then named the wrong ledger entries, and a fresh try gets it right.
-      const included = error instanceof ContractError && error.code === null
-      if (!included || tries <= 1) throw error
-      return this.advance(who, id, tries - 1)
-    }
+  advance(who: Keypair, id: number): Promise<Receipt<State>> {
+    return this.chain.call<State>(who, this.at.cards, 'advance', arg.u64(id))
   }
 
   private act(who: Keypair, method: string, id: number, ...rest: Parameters<Chain['call']>[3][]) {

@@ -8,12 +8,14 @@ Built for Stellar Hacks: Full Orbit · Team @kazzysax · Runs on test money only
 
 | | |
 |---|---|
+| On testnet | [Card contract](https://stellar.expert/explorer/testnet/contract/CBENULM3YTDHOTNGX3L4Y5V2P3C6ONS4GYVE7D7KNDISPRGJLRZVKGXB) and [stand-in fund](https://stellar.expert/explorer/testnet/contract/CAD5SZ4PQ6QO36IOKB7TM6RXQXU44JVZWNIZZRXLH7PD2RED3JTMNMQO) |
+| Proof | [Every transaction of a full testnet run](evidence/testnet-demo.json), December 26, 2026 |
 | For the judges | [docs/JUDGING.md](docs/JUDGING.md) |
 | Page by page | [docs/USING.md](docs/USING.md) |
 | How it is built | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | How it compares | [docs/COMPARISON.md](docs/COMPARISON.md) |
 
-**Start here:** `npm install && npm run demo`. It plays six cards to six different endings on Stellar testnet in about two minutes, with a link for every transaction. You need Node 22.18 or newer, and no wallet, keys or sign-up.
+**Start here:** `npm install && npm run demo`. It plays six cards to six different endings on Stellar testnet in about five minutes, with a link for every transaction. You need Node 22.18 or newer, and no wallet, keys or sign-up.
 
 ![The end date has passed unpaid, so the supplier holds the key](docs/screenshots/key.png)
 
@@ -21,7 +23,7 @@ Built for Stellar Hacks: Full Orbit · Team @kazzysax · Runs on test money only
 
 ## Results
 
-Each row is a story that `npm run demo` plays from start to finish. The run stops if a number is wrong.
+Each row is a story that `npm run demo` plays from start to finish. The run stops if a number is wrong. The [testnet run](evidence/testnet-demo.json) made 42 transactions and passed all 15 checks.
 
 | What happens | The supplier | Ada, who owes $500 |
 |---|---|---|
@@ -71,7 +73,7 @@ stateDiagram-v2
 | Card contract | Real, in [contracts/cards](contracts/cards) | An outside audit |
 | Fund | A stand-in we wrote, in [contracts/fund](contracts/fund). It has approved holders, a rising price, a payout delay and a freeze switch, like real ones | An agreement with a real fund, and its approval of the card contract |
 | Dollars | A test dollar we issue | USDC, or the stablecoin the fund pays in |
-| Time | One fund day lasts 4 seconds in the demo and 10 on the web page | Real working days |
+| Time | One fund day lasts 8 seconds in the demo and 10 on the web page | Real working days |
 | People | Test wallets made in your browser | Business checks, done by the fund |
 | Law | Not needed for test money | A lawyer's view on holding tokens as a guarantee, notice before a sale, and buying unpaid cards |
 
@@ -80,8 +82,9 @@ stateDiagram-v2
 ```bash
 npm install
 npm run demo        # plays every story on testnet, with its own copy of the contracts
-npm run deploy      # puts a shared copy on testnet for the web page
 npm run dev         # opens the web page, where you can play every side of a card
+npm run verify      # checks that the code on testnet is the code in this repo
+npm run deploy      # puts a new shared copy on testnet
 npm test            # 48 contract tests, needs Rust
 ```
 

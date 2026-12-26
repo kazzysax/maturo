@@ -12,7 +12,7 @@ export interface DeployOptions {
   refereeDays: number
 }
 
-/** Fast enough for the command line to play a month in two minutes. */
+/** Fast enough for the command line to play every story in a few minutes. */
 export const DEMO: DeployOptions = {
   daySecs: 4,
   rateBps: 375,

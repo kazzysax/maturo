@@ -29,6 +29,9 @@ export class ContractError extends Error {
   }
 }
 
+/** The dry run passed and the real run did not, because the chain moved in between. */
+class Overtaken extends ContractError {}
+
 const TIMEOUT_SECS = 60
 const POLL = { attempts: 60, sleepStrategy: () => 1000 }
 
@@ -85,13 +88,26 @@ export class Chain {
   /** Sends one contract operation and returns what the contract returned. */
   send<T>(signer: Keypair, op: xdr.Operation): Promise<Receipt<T>> {
     return this.inTurn(signer, async () => {
-      const source = await this.server.getAccount(signer.publicKey())
-      const draft = this.builder(source).addOperation(op).setTimeout(TIMEOUT_SECS).build()
-      const sim = await this.server.simulateTransaction(draft)
-      if (rpc.Api.isSimulationError(sim)) throw contractError(sim.error)
-      const tx = rpc.assembleTransaction(draft, sim).build()
-      return this.submit<T>(tx, signer)
+      for (let tries = 1; ; tries += 1) {
+        try {
+          return await this.once<T>(signer, op)
+        } catch (error) {
+          // Someone else's step landed between the dry run and the real run, such as a
+          // card issued at the same moment. Nothing happened, so a fresh try is safe.
+          if (!(error instanceof Overtaken) || tries >= 8) throw error
+          await new Promise((done) => setTimeout(done, Math.random() * 1500 * tries))
+        }
+      }
     })
+  }
+
+  private async once<T>(signer: Keypair, op: xdr.Operation): Promise<Receipt<T>> {
+    const source = await this.server.getAccount(signer.publicKey())
+    const draft = this.builder(source).addOperation(op).setTimeout(TIMEOUT_SECS).build()
+    const sim = await this.server.simulateTransaction(draft)
+    if (rpc.Api.isSimulationError(sim)) throw contractError(sim.error)
+    const tx = rpc.assembleTransaction(draft, sim).build()
+    return this.submit<T>(tx, signer)
   }
 
   private sendClassic(signer: Keypair, op: xdr.Operation) {
@@ -124,7 +140,7 @@ export class Chain {
       return { hash: sent.hash, value: value as T }
     }
     if (done.status === rpc.Api.GetTransactionStatus.FAILED) {
-      throw new ContractError('The transaction was included, but it failed.', null)
+      throw new Overtaken('The transaction was included, but it failed.', null)
     }
     throw new Error('The network is slow and has not confirmed it yet. Check again in a minute.')
   }
