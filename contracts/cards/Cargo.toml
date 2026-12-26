@@ -1,0 +1,17 @@
+[package]
+name = "card-contract"
+description = "A contract card: tokenized fund money that guarantees one agreed payment"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+stand-in-fund = { path = "../fund" }
