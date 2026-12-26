@@ -22,6 +22,8 @@ import { bold, dim, green, main, pickNetwork, readWasm, save, where } from './sh
 const AMOUNT = 500n * DOLLAR
 const DAYS = 14
 const net = pickNetwork()
+// Testnet confirms every five seconds or so, so its days have to be longer.
+const PACE = { ...DEMO, daySecs: net.name === 'local' ? DEMO.daySecs : 2 * DEMO.daySecs }
 const steps: { story: string; what: string; hash: string }[] = []
 let checks = 0
 
@@ -51,11 +53,11 @@ await main(async () => {
   const started = Date.now()
   console.log(`\n${bold(brand.name)}  ${brand.line.join(' ')}`)
   console.log(
-    dim(`${net.label}. Test money only. One fund day lasts ${DEMO.daySecs} seconds here.\n`),
+    dim(`${net.label}. Test money only. One fund day lasts ${PACE.daySecs} seconds here.\n`),
   )
 
   const admin = Keypair.random()
-  const made = await deploy(net, admin, readWasm(), DEMO, (what, hash) => say('Setup', what, hash))
+  const made = await deploy(net, admin, readWasm(), PACE, (what, hash) => say('Setup', what, hash))
   const app = new CardApp(net, made)
   const [ada, supplier, buyer, referee, helper] = Array.from({ length: 5 }, () => Keypair.random())
   const everyone = [ada!, supplier!, buyer!, referee!]
@@ -76,7 +78,7 @@ await main(async () => {
       supplier: supplier!.publicKey(),
       referee: referee!.publicKey(),
       amount: AMOUNT,
-      due: now + days * DEMO.daySecs,
+      due: now + days * PACE.daySecs,
       invoice: await fingerprint(`${invoice} ${made.cards}`),
       extension: { times: 1, days: 10, fee: 0n },
     }
@@ -136,8 +138,8 @@ await main(async () => {
     const { id } = await open('More time', 'INV-2')
     await handOver('More time', id)
     const { due } = await app.card(id)
-    await refused('asking for more time than the card allows', app.askDate(ada!, id, due + 11 * DEMO.daySecs))
-    const later = due + 10 * DEMO.daySecs
+    await refused('asking for more time than the card allows', app.askDate(ada!, id, due + 11 * PACE.daySecs))
+    const later = due + 10 * PACE.daySecs
     const ask = await app.askDate(ada!, id, later)
     say('More time', 'Ada asks for the 10 extra days written on the card', ask.hash)
     const yes = await app.acceptDate(supplier!, id, later)

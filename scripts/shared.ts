@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { NETWORKS, txLink, type Deployment, type Network, type NetworkName } from '../sdk/networks.ts'
 
@@ -31,6 +32,7 @@ export function readDeployment(net: Network): Deployment | null {
 
 export function save(path: string, data: string | object) {
   const text = typeof data === 'string' ? data : `${JSON.stringify(data, null, 2)}\n`
+  mkdirSync(dirname(root(path)), { recursive: true })
   writeFileSync(root(path), text)
 }
 
