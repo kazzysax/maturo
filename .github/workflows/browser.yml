@@ -1,0 +1,30 @@
+# Started by hand from the Actions tab. Presses the real buttons on the web page, against
+# the contracts on Stellar testnet, and commits the pictures it took.
+name: browser
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: |
+          npx vite --port 5173 --host 127.0.0.1 &
+          for i in $(seq 20); do curl -sf http://127.0.0.1:5173 > /dev/null && break; sleep 1; done
+          npm run browser
+      - name: Keep the pictures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          git commit -m "evidence(web): take the pictures on testnet"
+          git pull --rebase
+          git push
