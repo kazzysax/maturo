@@ -1,0 +1,43 @@
+{
+  "network": "testnet",
+  "deployedAt": "2026-12-26T23:16:46.621Z",
+  "issuer": "GB6YVW6NB25QFKOAN3Z7RCYCVZRUNHPINNCJN5ZERWU4ST5ZZ5YMP2VQ",
+  "dollar": "CBNMPFFJD52B2PCSSFB7VG6Y2S6ALM4O5A5E2OOTHUFHACUIZWVVZFL7",
+  "fund": "CAD5SZ4PQ6QO36IOKB7TM6RXQXU44JVZWNIZZRXLH7PD2RED3JTMNMQO",
+  "cards": "CBENULM3YTDHOTNGX3L4Y5V2P3C6ONS4GYVE7D7KNDISPRGJLRZVKGXB",
+  "daySecs": 10,
+  "wasm": {
+    "fund": "38b8da333ebbdcd4b01e75d44f886fcf18690991aaa427e986d3b9a11a8ccaa7",
+    "cards": "8141ba67e66effa6ca99f7dc027d06471253e5f25f82fa5abcd4d2d5094b0bb1"
+  },
+  "transactions": [
+    {
+      "what": "Create the test dollar",
+      "hash": "0d649c1e20650b5590cc089e01a8f40b144bc53b972fd8c57e34a891391f9d7c"
+    },
+    {
+      "what": "Upload the stand-in fund code",
+      "hash": "85f7c04ceb0d0af188d79b67ad46a5415b658ee4d6a186d76a637b1b74e1f56c"
+    },
+    {
+      "what": "Create the stand-in fund",
+      "hash": "2d57c9bc9c40a544d3301de482dd4b29923d1193c046c0f45d8e07b806cadbab"
+    },
+    {
+      "what": "Let the fund mint test dollars",
+      "hash": "da80d6e56f0d0b2d755150616909ae16569a58e5ab860bf136ab9d1f48909679"
+    },
+    {
+      "what": "Upload the card contract code",
+      "hash": "06e849b12c0a5f2f1c9a6418d0fad1eab61316e9c190d2e6fc1648e93da40c62"
+    },
+    {
+      "what": "Create the card contract",
+      "hash": "163c8ee34b3d0be5c3025681755b8e855249fcdfc6db33ff26744573bd6d89b3"
+    },
+    {
+      "what": "Approve the card contract as a fund holder",
+      "hash": "80313b853265aac67125d83a0e1a460d713d1be14a1fb1d5399b1c7cbaa39b78"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "network": "Stellar testnet",
+  "finishedAt": "2026-12-26T23:21:50.789Z",
+  "contracts": {
+    "cards": "CD6HOGCGPZ2UQ5P27AB65YW5L6H4CISK7DGRZAOGSIL2C634RVMSMJ3L",
+    "fund": "CCOBZUC77IW2E7EAPALE7MQRGY7CSGK3LTHXVQGV32FGF5HL53F6YYNR",
+    "dollar": "CDJGP7MYXQCR2TGWSR56HOGH2RW7XMLCC7YVX7TYMIOLGPFZ367UFP5T"
+  },
+  "wasm": {
+    "fund": "38b8da333ebbdcd4b01e75d44f886fcf18690991aaa427e986d3b9a11a8ccaa7",
+    "cards": "8141ba67e66effa6ca99f7dc027d06471253e5f25f82fa5abcd4d2d5094b0bb1"
+  },
+  "checks": 15,
+  "transactions": [
+    {
+      "story": "Setup",
+      "what": "Create the test dollar",
+      "hash": "0e89abace025216b1fe3476a614039eab74b861a23f5168110e4417278008509"
+    },
+    {
+      "story": "Setup",
+      "what": "Upload the stand-in fund code",
+      "hash": "6048324cc6b9524f38765cefa53b8f8192c2e5a0b7691cbfcaf942ecd79e75e0"
+    },
+    {
+      "story": "Setup",
+      "what": "Create the stand-in fund",
+      "hash": "a0e6905b9b274be6911a4efeafbb8a880b03ad9ed74ba1b0012ddbf4ec94b0a1"
+    },
+    {
+      "story": "Setup",
+      "what": "Let the fund mint test dollars",
+      "hash": "1bc225ec661f5fd2416d2da1f9a6f831b630b4b9151bcf5583f6e73730238dc6"
+    },
+    {
+      "story": "Setup",
+      "what": "Upload the card contract code",
+      "hash": "3e512659364ea170fc3b4f0210bf6ac29eb60deb8cc8d7640d7b50935b33170a"
+    },
+    {
+      "story": "Setup",
+      "what": "Create the card contract",
+      "hash": "cfdbfeae9e2faca3704d03c5f6db21bc4647c692cab215bfa717d3e6cf028df3"
+    },
+    {
+      "story": "Setup",
+      "what": "Approve the card contract as a fund holder",
+      "hash": "addb9ccbb46d08aaf396847ae88720f98f5f4f80567fd87f4bd072a16cd77097"
+    },
+    {
+      "story": "Setup",
+      "what": "Ada has $4,000 of savings, all of it in the fund. She has no dollars",
+      "hash": "2bba2f7f0929744d71760d0b265deb7dc6d262ea52925fecfd87be06364853e5"
+    },
+    {
+      "story": "Paid",
+      "what": "Ada issues a $500 card, due in 14 days, with $510 of fund tokens behind it",
+      "hash": "b9cb60ea0f0d70bb6ce2bdbe859b1bf50f783a09246ac8c43f8a8aeb0cc6351a"
+    },
+    {
+      "story": "Unpaid",
+      "what": "Ada issues a $500 card, due in 14 days, with $510 of fund tokens behind it",
+      "hash": "bf08e92c160aff83323e29e563e39e7dc38e7ccac134f7178b4b60ca8180b856"
+    },
+    {
+      "story": "Paid",
+      "what": "The supplier signs the card",
+      "hash": "8a6e117b809c5f42d147195b4c7e697a7009538db7a221a4d2fc97f163b0fb03"
+    },
+    {
+      "story": "Unpaid",
+      "what": "The supplier signs the card",
+      "hash": "a9c7d34e107a2bce61aebfe8f085ca303bdc80a01325e0d9e81fbaa841c33e6c"
+    },
+    {
+      "story": "Dispute",
+      "what": "Ada issues a $500 card, due in 14 days, with $510 of fund tokens behind it",
+      "hash": "0746563762068c741fb3c0ba9f4cdd18e322661198016a2e3dd846ce4ded1b97"
+    },
+    {
+      "story": "Dispute",
+      "what": "The supplier signs the card",
+      "hash": "0c55be33a5e84cc907d37bf08b2e7c64c6a00bcdd90b6dc2d0987377b7337de7"
+    },
+    {
+      "story": "More time",
+      "what": "Ada issues a $500 card, due in 14 days, with $510 of fund tokens behind it",
+      "hash": "9e614984a71305d978af45d6f1505d11a6dabaa27cb26e397e46d2a074d29667"
+    },
+    {
+      "story": "More time",
+      "what": "The supplier signs the card",
+      "hash": "28c111155f7da691740c68c715b3aeb2aca973e9edf7277dc822e03bcce54fef"
+    },
+    {
+      "story": "Sold",
+      "what": "Ada issues a $500 card, due in 14 days, with $510 of fund tokens behind it",
+      "hash": "a17cad898f509517835b5ec2df8da73c9cf26e77b01a0762acc1982e3a8c0820"
+    },
+    {
+      "story": "Paid",
+      "what": "The supplier delivers, and Ada confirms it",
+      "hash": "a44e150ef02fa29561b2ed3bc24d533920b2e7288a6ab6e4883a3063f2772dca"
+    },
+    {
+      "story": "Sold",
+      "what": "The supplier signs the card",
+      "hash": "c8e87fa62eaeaa8e3c5757b9ef0435b3ca276e7c395731f5a093434817c2badc"
+    },
+    {
+      "story": "Unpaid",
+      "what": "The supplier delivers, and Ada confirms it",
+      "hash": "3a5afe0e816a9895a25ecb288da86230044bcea991bf4cfc06d15b4d41177d0f"
+    },
+    {
+      "story": "Dispute",
+      "what": "Part of the order never came, so Ada stops the card",
+      "hash": "1221d63ed3a19093dec2a7e46e1810f02d94322257a0822c2eabb9fbd4b7dda5"
+    },
+    {
+      "story": "Dispute",
+      "what": "The referee gives the supplier $300",
+      "hash": "be9c9818ebea1826a6afea87920524a2984fdaaebe67b81deffd987151964e6f"
+    },
+    {
+      "story": "More time",
+      "what": "The supplier delivers, and Ada confirms it",
+      "hash": "ee1f245d159f0e80711d86c17999b7488447426f4e97479b37ed98d565a790df"
+    },
+    {
+      "story": "Sold",
+      "what": "The supplier delivers, and Ada confirms it",
+      "hash": "70f3a75df4dea78c3854b963e3e29dbdff8f2b15133b821ca645727ce8866dd5"
+    },
+    {
+      "story": "Dispute",
+      "what": "The supplier gets $300, and Ada gets the other tokens back",
+      "hash": "aa64edc8e3f88a627355fdc8b0bbc3274c282182170e87b7e16535950d379f73"
+    },
+    {
+      "story": "More time",
+      "what": "Ada asks for the 10 extra days written on the card",
+      "hash": "61cd0153f3d340acebdffd0f19aee03b03aad36fca8f95ebcdc413a9b2c9db11"
+    },
+    {
+      "story": "More time",
+      "what": "The supplier signs the extension",
+      "hash": "8d33e2e41abf8683b585f174c6ab3efa625e9bef66beebb7f0bc1490898031f8"
+    },
+    {
+      "story": "Paid",
+      "what": "Ada pays $200 of the card",
+      "hash": "b4c744fb5c1b14bb60c1e4800fb3266ea0b014a8af9870e31fdefce83a0c89e0"
+    },
+    {
+      "story": "Paid",
+      "what": "Ada pays the last $300. The card closes and every token unlocks",
+      "hash": "4c2508321f6d75be04b8f0cf8d2a1fd3e5d84e424dcf767e33e98cc40c80b8ba"
+    },
+    {
+      "story": "More time",
+      "what": "Ada pays $500, and every token unlocks",
+      "hash": "a37789eeb9fd020b37817de1878cbdcb176ddb88ccabc7c801f355518d380330"
+    },
+    {
+      "story": "Sold",
+      "what": "The date passed unpaid. The supplier offers the card for $495",
+      "hash": "d7a47a07eb0af63167eeb348497ba38e0b5b39217bf8dac535980b97a49c7127"
+    },
+    {
+      "story": "Sold",
+      "what": "A buyer pays the supplier $495 at once, and now holds the key",
+      "hash": "267b6002d5b45ac67430b44837ed05d2901cd917c18f139d1856dd5584f16d1f"
+    },
+    {
+      "story": "Unpaid",
+      "what": "The holder uses the key. The fund is asked for just enough cash",
+      "hash": "b4ce989b5dcf1b0c728ffdd2515ab29b5c0e359aa16a25bf5406f37fe7868311"
+    },
+    {
+      "story": "Sold",
+      "what": "The holder uses the key. The fund is asked for just enough cash",
+      "hash": "7b87b77aa1ee97c223f35bfc1f0576be05a8d4ef58c7b240460f9c3e870b6e38"
+    },
+    {
+      "story": "Unpaid",
+      "what": "The supplier gets the full $500, and Ada gets the rest back",
+      "hash": "c9f97de5f59356ab96b145c6e880dc2b08e2e33ac06ce1b8c6b2f9cc3b571a85"
+    },
+    {
+      "story": "Sold",
+      "what": "The buyer gets $500",
+      "hash": "3be9bcfd9d6c9cf29e6425cdf5a60f52ccce519416990d379e9caf28b5fad292"
+    },
+    {
+      "story": "Dip",
+      "what": "Ada issues a $500 card, due in 5 days, with $510 of fund tokens behind it",
+      "hash": "aae25ff31a346c50610259025618a116e1312602194cf0114e2fd8c6bd047b81"
+    },
+    {
+      "story": "Dip",
+      "what": "The supplier signs the card",
+      "hash": "b16a7f8b28e9c52193d6bdb3e81027e7f59e6865cba530ab9294d9811f619753"
+    },
+    {
+      "story": "Dip",
+      "what": "The fund loses 10%, far more than the 2% of cushion",
+      "hash": "46195657c770e1dbe5fb8138b6b1840638fd578e3a5f819004ab805e4d3d0ad1"
+    },
+    {
+      "story": "Dip",
+      "what": "The holder uses the key. The fund is asked for just enough cash",
+      "hash": "40adc38063e58d15ff3ed923b138c747cb746c92e69effdceb157280007ae1ad"
+    },
+    {
+      "story": "Dip",
+      "what": "The tokens cover all they can. $42.09 is still owed",
+      "hash": "0e01ad7deca8497b5ccf786965932aea57f58c62804c16d2a12c29456920a233"
+    },
+    {
+      "story": "Dip",
+      "what": "Ada pays the rest, and the card closes",
+      "hash": "5d7d453644400cf24900983cf5d5027dca4842b1b8260a75f36e172872658f53"
+    }
+  ]
+}
