@@ -3,6 +3,7 @@ name = "stand-in-fund"
 description = "A stand-in tokenized fund for testnet: approved holders, a rising price and a payout delay"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 publish.workspace = true
 
 [lib]

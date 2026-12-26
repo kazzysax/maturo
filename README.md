@@ -2,7 +2,7 @@
 
 **A contract card that lets a business get its goods now, keep its savings, and pay by the date both sides signed.**
 
-Built for Stellar Hacks: Full Orbit · Team @kazzysax · Runs on test money only
+Built for Stellar Hacks: Full Orbit · Team @kazzysax · License MIT · Runs on test money only
 
 [![CI](https://github.com/kazzysax/maturo/actions/workflows/ci.yml/badge.svg)](https://github.com/kazzysax/maturo/actions/workflows/ci.yml)
 
@@ -115,3 +115,7 @@ evidence          what each demo run did, with every transaction
 ## Credits
 
 Built with [Soroban](https://developers.stellar.org) and the Stellar JavaScript SDK. The type is Schibsted Grotesk. The 3D pictures are our own, made in Blender.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -3,6 +3,7 @@ name = "card-contract"
 description = "A contract card: tokenized fund money that guarantees one agreed payment"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 publish.workspace = true
 
 [lib]
