@@ -1,0 +1,148 @@
+{
+  "network": "testnet",
+  "deployedAt": "2026-12-27T20:41:06.592Z",
+  "dollar": {
+    "code": "USDC",
+    "issuer": "GBSAMX5JKZ3HGM3Q3THGBO6JGKIYAWY4QHRIN65L7GEAXAKDW4E4MGWO",
+    "contract": "CAESYUAVXZCOBJI3SQPPWLSHF7KI5S4UTFGKZ2YMMSAZLCUA6N7PK7IB"
+  },
+  "wasm": "ef9f633afee3eced44123731ce7d6a2c22495b9f2fefdfc23fb87f20fba65b22",
+  "tokens": [
+    {
+      "code": "USTRY",
+      "about": "A stand-in for US government debt",
+      "issuer": "GBSAMX5JKZ3HGM3Q3THGBO6JGKIYAWY4QHRIN65L7GEAXAKDW4E4MGWO",
+      "pool": "CCZBKYNIC4KNWKAL5YKNJS7SPNKBKV4KLMXLT6AGOOOWRN5P3ZSCIIWD",
+      "cushionBps": 300,
+      "token": "CDQIBHA5DQA5ED45LP7PCG447NRBX5DBHZFRRHU6XUYNZJWTK34PVVLS",
+      "cards": "CDJ3MRCSLVPWS6ES3EEKBM4EZXV3Z3ICKJSPQCPWNHOJXQ3JGZ7MTRSR"
+    }
+  ],
+  "transactions": [
+    {
+      "what": "Create the stand-in USDC",
+      "hash": "93cbd89091c6f7a7076a2ecdd9828b92c3a15b47d992d2db4da4ceb3618557cf"
+    },
+    {
+      "what": "Create the stand-in USTRY",
+      "hash": "dbe5d885b490bab807c23af30d22aa4af8cea2b57981bcdb5042522e9c7722d1"
+    },
+    {
+      "what": "Upload the stand-in exchange",
+      "hash": "66444f3e670332f2d5646dc7340fc51680370557a69b84d740ce6911f2991779"
+    },
+    {
+      "what": "Create the stand-in exchange",
+      "hash": "ee7b5bbcf332ad47293aa51e975f369747cda17789ff01543a3f6b8fcbf95989"
+    },
+    {
+      "what": "Fill it with dollars",
+      "hash": "9600a42866b30f7ad462b2562b2fe744ed42c572603e0e3d70fc39837e1a8148"
+    },
+    {
+      "what": "Fill it with tokens",
+      "hash": "499d2a01c0971282c2bfa60f910ae7b0ed664353a0aa7b4e94d728aaab9d7d18"
+    },
+    {
+      "what": "Upload the card contract",
+      "hash": "dae8000dd7eef3bc19c7a33392cda2e90b60ff9e82917b191298fe96d13301c4"
+    },
+    {
+      "what": "Create the card contract",
+      "hash": "554b07e8f5116d76197adbfe7261c6b3e64970123116177ccc715ca2e803654a"
+    },
+    {
+      "what": "Give a wallet its dollars",
+      "hash": "2e1a2e66714c023c6bc68438275099fbd04fedb6d0540a75a771bc544cedf824"
+    },
+    {
+      "what": "Give a wallet its dollars",
+      "hash": "94753babc58a5a7ad1a8e09d75e568c537f067e16464629b5e5fc733d1c6ce6e"
+    },
+    {
+      "what": "Give Ada her savings",
+      "hash": "6b50fb92220360976a7dff994d9e58e826b2b0682a5108d13f49d98cbd1289fe"
+    },
+    {
+      "what": "Ada issues a $500 card",
+      "hash": "2f139614d05ebc4c55d33372cf5148895bacfb755632ca389a76f3fc0e5b8b0b"
+    },
+    {
+      "what": "The supplier signs",
+      "hash": "5469adf15d6893339a0a5017409ad2e50edd95bc781b43e27008900ee0c4e6f7"
+    },
+    {
+      "what": "Ada confirms the goods",
+      "hash": "66c90bec957a4ee6d3ab966bf161f1692731b5bb931163258239302f2d57cb83"
+    },
+    {
+      "what": "Ada pays $500",
+      "hash": "e1a5ae1b233dddd9b1d0312821534fe66704c3df189d80473b968b1e2fa2a604"
+    },
+    {
+      "what": "Ada issues a $500 card",
+      "hash": "c4a6c99571200dcfb6ace1e718dad0ff5a3ce71dfa085ab7d99f27e970929bd5"
+    },
+    {
+      "what": "The supplier signs",
+      "hash": "c66ddb30d5aa35b5b3b68af7577f234cdcb13de35e9666ab1f383989205cf69a"
+    },
+    {
+      "what": "The supplier offers the card for $495",
+      "hash": "195c349d521c3a94d0e8393f0dff5b86eb2f45036ca95e54e1be7ca89e5fba13"
+    },
+    {
+      "what": "A buyer pays $495 and holds the key",
+      "hash": "510a7363a283be460476abdb2bff968f59a6c2820670c0a57bda775840fa4272"
+    },
+    {
+      "what": "The buyer turns the key",
+      "hash": "36695cfad4df3cd1cd3202cdad8d2ce5ff4158deaf8f32f3073b8aaa1235cef3"
+    },
+    {
+      "what": "Ada issues a $500 card",
+      "hash": "541cf7795b0c5c7e9bc12a23e4721a2ee5d6b1de9cc83e337475fd172ac13885"
+    },
+    {
+      "what": "The supplier signs",
+      "hash": "76acc1d6fb5e70b00d0979efc0507ad8c0e88dd71b05f03e134013c35ebd9325"
+    },
+    {
+      "what": "The exchange stops selling",
+      "hash": "87c6d77812427642b4906cd0be1c3252463e5fd9d333df1f8e41ffcce7ce93d1"
+    },
+    {
+      "what": "The supplier takes the tokens instead",
+      "hash": "9fae2d484018925c7ce6887a5e9bfc4fae2df09f174d5ec1634b6e47f17cbeb1"
+    },
+    {
+      "what": "The exchange opens again",
+      "hash": "6929aa337e787d1bd30ce4d6ec2277936023842ad6c34461ef94b98dd81ffc73"
+    },
+    {
+      "what": "Ada issues a $500 card",
+      "hash": "c9ee0db28830f01cb3553a57e05595cbce6693689493d03691be5148226825ea"
+    },
+    {
+      "what": "The supplier signs",
+      "hash": "d190c2bebc0b4390ea934df5e735e7fd484a518ac0d74d32fc5efbacc93d54b1"
+    },
+    {
+      "what": "Ada stops the card",
+      "hash": "398e685a972e94aa20e196996751253e4124733798fa738149b084f06c5e20d7"
+    },
+    {
+      "what": "The referee gives the supplier $200",
+      "hash": "df186c41a39dab50ee7e4853f0bc1da1eee709c8b99029b56a70b4363fafd868"
+    },
+    {
+      "what": "Ada issues a $500 card",
+      "hash": "3108be08aa9a14ec95c3438341fb815a47e8c2ee005ee0b6ba159791c35b68ca"
+    },
+    {
+      "what": "Ada takes the card back",
+      "hash": "6fe1b12b4359f8bd76fce5f82e39b8600243952602a568dee72da50fa7e43c24"
+    }
+  ],
+  "checks": 12
+}

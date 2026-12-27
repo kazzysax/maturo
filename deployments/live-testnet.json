@@ -1,0 +1,55 @@
+{
+  "network": "testnet",
+  "deployedAt": "2026-12-27T20:45:26.754Z",
+  "dollar": {
+    "code": "USDC",
+    "issuer": "GBAGF4XZE7OQAO5WKHHAMYCEUGHVNI4QITSHPGXWF3J2VLDIIXVICCNT",
+    "contract": "CCHW6CSL32VFOQXUAXY6MXVNL3WTQOTG3DFMH46I35S34NNODJUUGKXH"
+  },
+  "wasm": "ef9f633afee3eced44123731ce7d6a2c22495b9f2fefdfc23fb87f20fba65b22",
+  "tokens": [
+    {
+      "code": "USTRY",
+      "about": "A stand-in for US government debt",
+      "issuer": "GBAGF4XZE7OQAO5WKHHAMYCEUGHVNI4QITSHPGXWF3J2VLDIIXVICCNT",
+      "pool": "CDTC6LYUZLTMZ7WTCU4N6SDJKLHZLEFVERN5ZHSXEJIJUYBTCASUIE6E",
+      "cushionBps": 300,
+      "token": "CBCAEJEHQVU4INJ5DNL5EKNYBUO7VGDD5JZADTE4W4AR33BSTHN4W74Q",
+      "cards": "CB4QAYWS2JFEUF5BCGKLMBQS5QEHZDNRXV32ULWJXXBEFFSNCR7H5JYT"
+    }
+  ],
+  "transactions": [
+    {
+      "what": "Create the stand-in USDC",
+      "hash": "4e7c63622393b5df7b0487760fe5d075ff91ac9a3255ad84a3bab2b75e65830b"
+    },
+    {
+      "what": "Create the stand-in USTRY",
+      "hash": "a7e39336c16295f9a1ed0dd9c22c6623bdbcdb5abc8e6e199fd06fef15af280b"
+    },
+    {
+      "what": "Upload the stand-in exchange",
+      "hash": "2cb1316bf3dfb9d2a3dc1d3e6fd8d34d63427bcf4352fcf14e411b3c997858dc"
+    },
+    {
+      "what": "Create the stand-in exchange",
+      "hash": "738f53ccdaec8999c9a81834a3318359cae18691f557dee279418f0c87a26bdc"
+    },
+    {
+      "what": "Fill it with dollars",
+      "hash": "0377eead3957262062dea1ce5648a941018470f7f16d32c27ddfc35f3ce66f2c"
+    },
+    {
+      "what": "Fill it with tokens",
+      "hash": "67128594f22e4a6c67efe52165830f5f29e89aa557884cf56da953a474fb3879"
+    },
+    {
+      "what": "Upload the card contract",
+      "hash": "b97e46b7a2d52efb7c61b7b67da619b2eeda7af2f88df7aee972c7a0ac4bc7af"
+    },
+    {
+      "what": "Create the card contract",
+      "hash": "2d2607458039800cc4d3a12c600be5d389ffb00f885fc1044d42009acd48df5f"
+    }
+  ]
+}
