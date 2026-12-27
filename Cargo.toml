@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["contracts/fund", "contracts/cards"]
+members = ["contracts/fund", "contracts/cards", "contracts/live", "contracts/pool"]
 
 [workspace.package]
 version = "0.1.0"

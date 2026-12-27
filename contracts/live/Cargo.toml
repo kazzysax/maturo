@@ -1,0 +1,19 @@
+[package]
+name = "live-card-contract"
+description = "A contract card for tokens that move freely and sell on Stellar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+stand-in-pool = { path = "../pool" }
+base64 = "0.22"

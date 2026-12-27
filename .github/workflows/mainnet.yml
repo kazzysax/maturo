@@ -20,3 +20,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/mainnet-look.ts
+      - run: node scripts/mainnet-cost.ts
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test -p live-card-contract --locked --test mainnet_copy -- --ignored --nocapture --test-threads=2
