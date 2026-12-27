@@ -10,7 +10,10 @@
 use live_card_contract::{Card, Error, Extension, LiveCardsArgs, LiveCardsClient, State, Terms};
 use soroban_sdk::{
     contractclient,
-    testutils::{Address as _, HostError, Ledger, LedgerInfo, SnapshotSource, SnapshotSourceInput},
+    testutils::{
+        Address as _, EnvTestConfig, HostError, Ledger, LedgerInfo, SnapshotSource,
+        SnapshotSourceInput,
+    },
     token::{StellarAssetClient, TokenClient},
     xdr::{
         AccountEntry, AccountEntryExt, AccountId, AlphaNum4, AssetCode4, LedgerEntry,
@@ -19,11 +22,14 @@ use soroban_sdk::{
     },
     Address, BytesN, Env, Vec as SorobanVec,
 };
-use std::{cell::RefCell, collections::HashMap, process::Command, rc::Rc};
+use std::{cell::RefCell, collections::HashMap, process::Command, rc::Rc, sync::Mutex};
 
 /// The very file that would be deployed.
 const LIVE: &[u8] = include_bytes!("../../wasm/live.wasm");
-const RPC: &str = "https://mainnet.sorobanrpc.com";
+const RPC: [&str; 2] = [
+    "https://mainnet.sorobanrpc.com",
+    "https://soroban-rpc.aqua.network",
+];
 const USDC: &str = "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75";
 const DAY: u64 = 86_400;
 const ONE: i128 = 10_000_000;
@@ -68,25 +74,18 @@ trait RealPoolInterface {
 
 fn ask(method: &str, params: &str) -> String {
     let body = format!(r#"{{"jsonrpc":"2.0","id":1,"method":"{method}","params":{params}}}"#);
-    for _ in 0..4 {
+    for tries in 0..12 {
         let out = Command::new("curl")
-            .args([
-                "-sS",
-                "-m",
-                "20",
-                "-H",
-                "content-type: application/json",
-                "-d",
-                &body,
-                RPC,
-            ])
+            .args(["-sS", "-m", "20", "-H", "content-type: application/json"])
+            .args(["-d", &body, RPC[tries % RPC.len()]])
             .output()
             .expect("curl is installed");
         let text = String::from_utf8_lossy(&out.stdout).into_owned();
         if text.contains("\"result\"") {
             return text;
         }
-        std::thread::sleep(std::time::Duration::from_secs(1));
+        // Public servers limit how often they answer.
+        std::thread::sleep(std::time::Duration::from_millis(500 * (tries as u64 + 1)));
     }
     panic!("mainnet did not answer {method}");
 }
@@ -99,6 +98,18 @@ fn field<'a>(json: &'a str, name: &str) -> Option<&'a str> {
 }
 
 type Entry = Option<(Rc<LedgerEntry>, Option<u32>)>;
+
+/// What the network has answered so far, shared by every test so it is asked only once.
+static ANSWERS: Mutex<Option<HashMap<String, String>>> = Mutex::new(None);
+
+fn ask_once(method: &str, params: &str) -> String {
+    let mut answers = ANSWERS.lock().unwrap_or_else(|broken| broken.into_inner());
+    answers
+        .get_or_insert_with(HashMap::new)
+        .entry(format!("{method} {params}"))
+        .or_insert_with(|| ask(method, params))
+        .clone()
+}
 
 #[derive(Default)]
 struct Mainnet {
@@ -127,7 +138,7 @@ impl SnapshotSource for Mainnet {
             return Ok(known.clone());
         }
         let wanted = key.to_xdr_base64(Limits::none()).unwrap();
-        let answer = ask("getLedgerEntries", &format!(r#"{{"keys":["{wanted}"]}}"#));
+        let answer = ask_once("getLedgerEntries", &format!(r#"{{"keys":["{wanted}"]}}"#));
         let entry = field(&answer, "xdr").map(|xdr| {
             let data = LedgerEntryData::from_xdr_base64(xdr, Limits::none()).unwrap();
             let until = field(&answer, "liveUntilLedgerSeq").and_then(|n| n.parse().ok());
@@ -158,9 +169,9 @@ struct Copy {
 }
 
 fn copy(live: &Live) -> Copy {
-    let ledger = ask("getLatestLedger", "null");
+    let ledger = ask_once("getLatestLedger", "null");
     let source = Rc::new(Mainnet::default());
-    let env = Env::from_ledger_snapshot(SnapshotSourceInput {
+    let mut env = Env::from_ledger_snapshot(SnapshotSourceInput {
         source: source.clone(),
         ledger_info: Some(LedgerInfo {
             protocol_version: field(&ledger, "protocolVersion").unwrap().parse().unwrap(),
@@ -177,6 +188,9 @@ fn copy(live: &Live) -> Copy {
             max_entry_ttl: 3_110_400,
         }),
         snapshot: None,
+    });
+    env.set_config(EnvTestConfig {
+        capture_snapshot_at_drop: false,
     });
     env.mock_all_auths();
     let at = |id: &str| Address::from_str(&env, id);
