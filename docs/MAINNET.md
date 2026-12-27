@@ -65,4 +65,6 @@ You need the [Freighter](https://www.freighter.app) wallet, set to Mainnet, with
 
 The wallet that creates the contracts keeps no power over them.
 
+**Each card.** Issuing one cost the payer 0.31 XLM on testnet. Going by the upload prices, mainnet charges rent at the same rate, so expect about the same there.
+
 **Rent.** Stellar charges rent for keeping code on the network. The upload pays for 120 days, and most of its price is that rent. Renewing it should cost about the same again. The cards and the tokens behind them are never lost if it isn't paid. The next person to use a card pays it instead, so pay it before then.
