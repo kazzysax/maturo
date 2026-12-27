@@ -2,7 +2,7 @@
 
 **A contract card that lets a business get its goods now, keep its savings, and pay by the date both sides signed.**
 
-Built for Stellar Hacks: Full Orbit · Team @kazzysax · License MIT · Runs on test money only
+Built for Stellar Hacks: Full Orbit · Team @kazzysax · License MIT · Live on testnet with test money. The mainnet version is written, not deployed
 
 [![CI](https://github.com/kazzysax/maturo/actions/workflows/ci.yml/badge.svg)](https://github.com/kazzysax/maturo/actions/workflows/ci.yml)
 
@@ -10,6 +10,7 @@ Built for Stellar Hacks: Full Orbit · Team @kazzysax · License MIT · Runs on 
 |---|---|
 | On testnet | [Card contract](https://stellar.expert/explorer/testnet/contract/CBENULM3YTDHOTNGX3L4Y5V2P3C6ONS4GYVE7D7KNDISPRGJLRZVKGXB) and [stand-in fund](https://stellar.expert/explorer/testnet/contract/CAD5SZ4PQ6QO36IOKB7TM6RXQXU44JVZWNIZZRXLH7PD2RED3JTMNMQO) |
 | Proof | [Every transaction of a full testnet run](evidence/testnet-demo.json), December 26, 2026 |
+| The mainnet version | [docs/MAINNET.md](docs/MAINNET.md). Tested on a copy of mainnet. Nothing is on mainnet yet |
 | For the judges | [docs/JUDGING.md](docs/JUDGING.md) |
 | Page by page | [docs/USING.md](docs/USING.md) |
 | How it is built | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
@@ -68,6 +69,8 @@ stateDiagram-v2
 
 ## What's real and what isn't yet
 
+This table is about the test version, which copies funds that only let approved wallets in. For tokens that move freely, such as USTRY, see [the mainnet version](docs/MAINNET.md).
+
 | Part | Here | What mainnet needs |
 |---|---|---|
 | Card contract | Real, in [contracts/cards](contracts/cards) | An outside audit |
@@ -87,7 +90,8 @@ npm run demo        # plays every story on testnet, with its own copy of the con
 npm run dev         # opens the web page, where you can play every side of a card
 npm run verify      # checks that the code on testnet is the code in this repo
 npm run deploy      # puts a new shared copy on testnet
-npm test            # 48 contract tests, needs Rust
+npm test            # every contract test, needs Rust
+npm run live        # plays the mainnet version on testnet
 ```
 
 Add `-- --local` to `demo` or `deploy` to use a Stellar network on your own computer. [AGENTS.md](AGENTS.md) says how to start one.
@@ -99,6 +103,8 @@ Add `-- --local` to `demo` or `deploy` to use a Stellar network on your own comp
 ```
 contracts/cards   the card contract and its tests
 contracts/fund    the stand-in fund, for test networks only
+contracts/live    the card contract for mainnet, paid in USDC. Not deployed yet
+contracts/pool    a stand-in exchange, for tests only
 sdk               TypeScript that both the demo and the web page use
 scripts           deploy, demo, verify, build
 web               the web page

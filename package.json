@@ -12,6 +12,8 @@
     "deploy": "node scripts/deploy.ts",
     "verify": "node scripts/verify.ts",
     "live": "node scripts/live.ts",
+    "live:verify": "node scripts/verify-live.ts",
+    "mainnet": "node scripts/mainnet-look.ts && node scripts/mainnet-cost.ts",
     "browser": "node scripts/browser.ts",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

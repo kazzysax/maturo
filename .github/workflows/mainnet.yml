@@ -20,8 +20,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: node scripts/mainnet-look.ts
-      - run: node scripts/mainnet-cost.ts
+      - run: npm run mainnet
   copy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -42,6 +41,7 @@ jobs:
       - run: npm ci
       - run: npm run live
       - run: npm run live -- --deploy
+      - run: npm run live:verify -- --testnet
       - name: Keep the evidence
         run: |
           git config user.name "github-actions[bot]"

@@ -2,6 +2,8 @@
 
 Two contracts, one TypeScript kit, one web page. There is no server and no database.
 
+This page is about the version on testnet. [MAINNET.md](MAINNET.md) says how the one for real money differs.
+
 **The card contract** (`contracts/cards`) holds the locked fund tokens. Each step asks for the signature of the person it belongs to. `fund.rs` is the only file that talks to the fund, so a real fund needs its own version of that one file.
 
 **The stand-in fund** (`contracts/fund`) is a token with an approved list, a price that rises in a straight line, a payout delay and a freeze switch. It is also allowed to mint the test dollar, so its interest is made up on the spot.
