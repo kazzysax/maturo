@@ -1,147 +1,147 @@
 {
   "network": "testnet",
-  "deployedAt": "2026-12-27T20:41:06.592Z",
+  "deployedAt": "2026-12-27T20:53:17.081Z",
   "dollar": {
     "code": "USDC",
-    "issuer": "GBSAMX5JKZ3HGM3Q3THGBO6JGKIYAWY4QHRIN65L7GEAXAKDW4E4MGWO",
-    "contract": "CAESYUAVXZCOBJI3SQPPWLSHF7KI5S4UTFGKZ2YMMSAZLCUA6N7PK7IB"
+    "issuer": "GBVIHW7OLEMTSI7DPD4T4QTSHUVAEKCOPCFQSPVUE5HZXJQK4OGGN4EK",
+    "contract": "CCL6QZRKHDMVVBOBLRCUPQCQG2MCUQXPH43J3AUF7SVI3VUS3IJWWWTM"
   },
-  "wasm": "ef9f633afee3eced44123731ce7d6a2c22495b9f2fefdfc23fb87f20fba65b22",
+  "wasm": "e37e6fabf6a16670804336a6498d69f386393447fdb2678e6933eb4831573e9f",
   "tokens": [
     {
       "code": "USTRY",
       "about": "A stand-in for US government debt",
-      "issuer": "GBSAMX5JKZ3HGM3Q3THGBO6JGKIYAWY4QHRIN65L7GEAXAKDW4E4MGWO",
-      "pool": "CCZBKYNIC4KNWKAL5YKNJS7SPNKBKV4KLMXLT6AGOOOWRN5P3ZSCIIWD",
+      "issuer": "GBVIHW7OLEMTSI7DPD4T4QTSHUVAEKCOPCFQSPVUE5HZXJQK4OGGN4EK",
+      "pool": "CABCN2Z7YEZ5PFW7Z3XZ3IP6IHP7WPUX4E3DYAO2CUQRWJNOWQMHRQY4",
       "cushionBps": 300,
-      "token": "CDQIBHA5DQA5ED45LP7PCG447NRBX5DBHZFRRHU6XUYNZJWTK34PVVLS",
-      "cards": "CDJ3MRCSLVPWS6ES3EEKBM4EZXV3Z3ICKJSPQCPWNHOJXQ3JGZ7MTRSR"
+      "token": "CB5LXP7NEO72KUI7BF4MYJGGRWTNBK4ARORGZQUXLELHFSLWVXGOEAFJ",
+      "cards": "CDE4ORHMAWTCB44N4LNIENWKPF2EZ3SFEV3UYXYDDGD4AZE7GOV23I7Q"
     }
   ],
   "transactions": [
     {
       "what": "Create the stand-in USDC",
-      "hash": "93cbd89091c6f7a7076a2ecdd9828b92c3a15b47d992d2db4da4ceb3618557cf"
+      "hash": "ee9deb3e80edbd809fbcc76230398635aed697bb3c9c644838cc5e364a579c62"
     },
     {
       "what": "Create the stand-in USTRY",
-      "hash": "dbe5d885b490bab807c23af30d22aa4af8cea2b57981bcdb5042522e9c7722d1"
+      "hash": "5460a62bc11ec5c3b42e785b9d812feb3267e1d7f305f7e34433a7c7861c3866"
     },
     {
       "what": "Upload the stand-in exchange",
-      "hash": "66444f3e670332f2d5646dc7340fc51680370557a69b84d740ce6911f2991779"
+      "hash": "a257b12c9703121d74803e8c8508ade4ce58cedcf0a5e3f6a31f84a563acb97b"
     },
     {
       "what": "Create the stand-in exchange",
-      "hash": "ee7b5bbcf332ad47293aa51e975f369747cda17789ff01543a3f6b8fcbf95989"
+      "hash": "991d5344d30442c5e4beed964f2b35979937647007e583b8ca2e605716e1f2e8"
     },
     {
       "what": "Fill it with dollars",
-      "hash": "9600a42866b30f7ad462b2562b2fe744ed42c572603e0e3d70fc39837e1a8148"
+      "hash": "8d3be2bae8bcb5d6e9be6a33ffd119f7f0a0254bba7d784e8e7e19f58c0bea5c"
     },
     {
       "what": "Fill it with tokens",
-      "hash": "499d2a01c0971282c2bfa60f910ae7b0ed664353a0aa7b4e94d728aaab9d7d18"
+      "hash": "307576069fcb3f8a9b8d0a4be2405ae1bcfd4ed3c7eaa71f497dc349f607ae07"
     },
     {
       "what": "Upload the card contract",
-      "hash": "dae8000dd7eef3bc19c7a33392cda2e90b60ff9e82917b191298fe96d13301c4"
+      "hash": "06ea08b8929db9271352cb0afb94b74970e1ef4834de443bfca65989cecaff07"
     },
     {
       "what": "Create the card contract",
-      "hash": "554b07e8f5116d76197adbfe7261c6b3e64970123116177ccc715ca2e803654a"
+      "hash": "058e3e78bac37e3025fe782463ce8bedb8fee236758dcb9c74d815888b2cef0e"
     },
     {
       "what": "Give a wallet its dollars",
-      "hash": "2e1a2e66714c023c6bc68438275099fbd04fedb6d0540a75a771bc544cedf824"
+      "hash": "06f06dd0279a5f939a42aaceb936d1ba67bc9ccf139a7d69d8b3c143899c2a19"
     },
     {
       "what": "Give a wallet its dollars",
-      "hash": "94753babc58a5a7ad1a8e09d75e568c537f067e16464629b5e5fc733d1c6ce6e"
+      "hash": "ea84b44fc575bc70df7da94bf631c1bee4fbeceb362d194203e7a04432708172"
     },
     {
       "what": "Give Ada her savings",
-      "hash": "6b50fb92220360976a7dff994d9e58e826b2b0682a5108d13f49d98cbd1289fe"
+      "hash": "5b54107dacc99413fb29e43700a324b7c9cfcfd9290e0f91ad8b00f0b8028892"
     },
     {
       "what": "Ada issues a $500 card",
-      "hash": "2f139614d05ebc4c55d33372cf5148895bacfb755632ca389a76f3fc0e5b8b0b"
+      "hash": "b3162e60931cd75207fdc660b2f5ba4addd016114afda24bfcd476151ec05c69"
     },
     {
       "what": "The supplier signs",
-      "hash": "5469adf15d6893339a0a5017409ad2e50edd95bc781b43e27008900ee0c4e6f7"
+      "hash": "88ec644578c2963a694a1b82bd383e38281ae3e919bc9cf4f0e7661be1aaede6"
     },
     {
       "what": "Ada confirms the goods",
-      "hash": "66c90bec957a4ee6d3ab966bf161f1692731b5bb931163258239302f2d57cb83"
+      "hash": "08222aed27a9655f31918598ad05071586dd630144456f7971ab160c50e4103b"
     },
     {
       "what": "Ada pays $500",
-      "hash": "e1a5ae1b233dddd9b1d0312821534fe66704c3df189d80473b968b1e2fa2a604"
+      "hash": "c00e5844dd3f3997a121e77e9a1aea22fdc91d67eaafc6f13cf7f50406df624e"
     },
     {
       "what": "Ada issues a $500 card",
-      "hash": "c4a6c99571200dcfb6ace1e718dad0ff5a3ce71dfa085ab7d99f27e970929bd5"
+      "hash": "d8b88b47f538857ec10742c101e26473b3e727a03e9ee35777c4ed2efba21492"
     },
     {
       "what": "The supplier signs",
-      "hash": "c66ddb30d5aa35b5b3b68af7577f234cdcb13de35e9666ab1f383989205cf69a"
+      "hash": "d19e8290aefee80f3d6a813b23234be2f3117a5e7d9f479f70e988871be3bf2f"
     },
     {
       "what": "The supplier offers the card for $495",
-      "hash": "195c349d521c3a94d0e8393f0dff5b86eb2f45036ca95e54e1be7ca89e5fba13"
+      "hash": "fed98d79d578f9be18fbcdda54f09540a41272155daeb2c37f04b21e2939f495"
     },
     {
       "what": "A buyer pays $495 and holds the key",
-      "hash": "510a7363a283be460476abdb2bff968f59a6c2820670c0a57bda775840fa4272"
+      "hash": "e56a7766ceee6ed82223e7fa5952b1399646985ca550ee0d1510996308840679"
     },
     {
       "what": "The buyer turns the key",
-      "hash": "36695cfad4df3cd1cd3202cdad8d2ce5ff4158deaf8f32f3073b8aaa1235cef3"
+      "hash": "1b348c12044c62f49cbf6a26ba5a3eabb3e6ee107f173115a245bbd36fb18602"
     },
     {
       "what": "Ada issues a $500 card",
-      "hash": "541cf7795b0c5c7e9bc12a23e4721a2ee5d6b1de9cc83e337475fd172ac13885"
+      "hash": "610eb328e5aec72fe049268f38fad1ca4bbeb13eea7d36700068a2e7531a31de"
     },
     {
       "what": "The supplier signs",
-      "hash": "76acc1d6fb5e70b00d0979efc0507ad8c0e88dd71b05f03e134013c35ebd9325"
+      "hash": "523e58483801420676f5119dfc3772e7a5ee46c3c6b7d5a07cd9fd316bba1444"
     },
     {
       "what": "The exchange stops selling",
-      "hash": "87c6d77812427642b4906cd0be1c3252463e5fd9d333df1f8e41ffcce7ce93d1"
+      "hash": "c335171b327766a028157fdcc6ca08972d1580ac13125a92a6dea6b150641e32"
     },
     {
       "what": "The supplier takes the tokens instead",
-      "hash": "9fae2d484018925c7ce6887a5e9bfc4fae2df09f174d5ec1634b6e47f17cbeb1"
+      "hash": "741677d3d8b8c43415c6e40ffe82e5fe8288d5dfca4505e02581dedfdaa41175"
     },
     {
       "what": "The exchange opens again",
-      "hash": "6929aa337e787d1bd30ce4d6ec2277936023842ad6c34461ef94b98dd81ffc73"
+      "hash": "d9859990f8a059685634f7d9594db8c7b67999e666572c5ff40e51d6c94dcf41"
     },
     {
       "what": "Ada issues a $500 card",
-      "hash": "c9ee0db28830f01cb3553a57e05595cbce6693689493d03691be5148226825ea"
+      "hash": "500071db3562ff766d85b82dad305d3e3696bd7d130e683bc50cf31fe4e96984"
     },
     {
       "what": "The supplier signs",
-      "hash": "d190c2bebc0b4390ea934df5e735e7fd484a518ac0d74d32fc5efbacc93d54b1"
+      "hash": "b3c005e234a12e81ec6d8a1b947e87ce5a49f5f1f11d33f59ec0561622a3c666"
     },
     {
       "what": "Ada stops the card",
-      "hash": "398e685a972e94aa20e196996751253e4124733798fa738149b084f06c5e20d7"
+      "hash": "8e9ff3e5e229c24a85f6ed94d417183031964a32b89e6abad6c779fabbcfeaef"
     },
     {
       "what": "The referee gives the supplier $200",
-      "hash": "df186c41a39dab50ee7e4853f0bc1da1eee709c8b99029b56a70b4363fafd868"
+      "hash": "ac17c2f4a7d5747b7b5068cbde26fc4d8d220a268e1ff43922030491cf410d4c"
     },
     {
       "what": "Ada issues a $500 card",
-      "hash": "3108be08aa9a14ec95c3438341fb815a47e8c2ee005ee0b6ba159791c35b68ca"
+      "hash": "b6529b9403e6447b41b947def202476cca2d8139b19a3146c7857c1d0a413b24"
     },
     {
       "what": "Ada takes the card back",
-      "hash": "6fe1b12b4359f8bd76fce5f82e39b8600243952602a568dee72da50fa7e43c24"
+      "hash": "83502392e1c53393468ee87fd53132c7bcf3f4349cb95f8847968385a48ee138"
     }
   ],
   "checks": 12
