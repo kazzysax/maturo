@@ -10,4 +10,6 @@ test_snapshots/
 .DS_Store
 deployments/local.json
 evidence/local-demo.json
+evidence/live-local.json
+deployments/live-local.json
 art/out/

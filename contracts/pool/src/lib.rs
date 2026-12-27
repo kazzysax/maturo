@@ -94,6 +94,17 @@ impl Pool {
         out
     }
 
+    /// Hands out 2,000 of each test asset, so anyone can try a card on a test network.
+    pub fn faucet(env: Env, to: Address) {
+        for token in Self::get_tokens(env.clone()) {
+            TokenClient::new(&env, &token).transfer(
+                &env.current_contract_address(),
+                &to,
+                &(2_000 * 10_000_000),
+            );
+        }
+    }
+
     /// Lets a test see what happens when the exchange stops selling.
     pub fn pause(env: Env, on: bool) {
         if on {

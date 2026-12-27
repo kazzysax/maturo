@@ -22,6 +22,8 @@ export function readWasm() {
   return {
     fund: new Uint8Array(readFileSync(root('contracts/wasm/fund.wasm'))),
     cards: new Uint8Array(readFileSync(root('contracts/wasm/cards.wasm'))),
+    live: new Uint8Array(readFileSync(root('contracts/wasm/live.wasm'))),
+    pool: new Uint8Array(readFileSync(root('contracts/wasm/pool.wasm'))),
   }
 }
 

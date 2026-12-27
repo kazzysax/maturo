@@ -1,16 +1,25 @@
-export type NetworkName = 'testnet' | 'local'
+export type NetworkName = 'mainnet' | 'testnet' | 'local'
 
 export interface Network {
   name: NetworkName
   label: string
   rpc: string
-  friendbot: string
+  /** Where test accounts get test XLM. Null on mainnet, where nothing is free. */
+  friendbot: string | null
   passphrase: string
   /** Where to look up a transaction, or null when there is no public explorer. */
   explorer: string | null
 }
 
 export const NETWORKS: Record<NetworkName, Network> = {
+  mainnet: {
+    name: 'mainnet',
+    label: 'Stellar mainnet',
+    rpc: 'https://mainnet.sorobanrpc.com',
+    friendbot: null,
+    passphrase: 'Public Global Stellar Network ; September 2015',
+    explorer: 'https://stellar.expert/explorer/public',
+  },
   testnet: {
     name: 'testnet',
     label: 'Stellar testnet',

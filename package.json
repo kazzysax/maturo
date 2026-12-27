@@ -11,6 +11,7 @@
     "demo": "node scripts/demo.ts",
     "deploy": "node scripts/deploy.ts",
     "verify": "node scripts/verify.ts",
+    "live": "node scripts/live.ts",
     "browser": "node scripts/browser.ts",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -21,6 +22,7 @@
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^6.0.0",
+    "@stellar/freighter-api": "^6.0.2",
     "@stellar/stellar-sdk": "^17.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

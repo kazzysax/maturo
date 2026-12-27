@@ -1,4 +1,5 @@
-# Checks the live version against Stellar's mainnet. It only reads: no key, no deploy, no spending.
+# Checks the live version. `look` and `copy` only read Stellar's mainnet: no key, no deploy,
+# no spending. `testnet` plays the same contract with real transactions and test money.
 name: mainnet
 on:
   push:
@@ -27,3 +28,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cargo test -p live-card-contract --locked --test mainnet_copy -- --ignored --nocapture --test-threads=1
+  testnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run live
+      - run: npm run live -- --deploy
+      - name: Keep the evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence deployments
+          git commit -m "evidence(live): record the testnet run"
+          git pull --rebase
+          git push
