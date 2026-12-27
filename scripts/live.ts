@@ -124,6 +124,9 @@ await main(async () => {
   const late = Keypair.random()
   await chain.fund(late.publicKey())
 
+  const xlmOf = async (who: Keypair) =>
+    Number(String((await chain.server.getAccountEntry(who.publicKey())).balance)) / 1e7
+
   let count = 0
   const issue = async (days: number, supplier = udi) => {
     const amount = 500n * DOLLAR
@@ -141,7 +144,10 @@ await main(async () => {
       extension: { times: 1, days: 5, fee: 0n },
       floor,
     }
-    return step('Ada issues a $500 card', app.create(ada, terms, shares))
+    const start = await xlmOf(ada)
+    const id = await step('Ada issues a $500 card', app.create(ada, terms, shares))
+    if (count === 1) console.log(`  issuing it cost ${(start - (await xlmOf(ada))).toFixed(3)} XLM`)
+    return id
   }
   const until = async (secs: number) => {
     const wait = secs * 1000 - Date.now() + 6_000

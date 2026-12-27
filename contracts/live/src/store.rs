@@ -2,10 +2,11 @@ use crate::{Card, Config, Error};
 use soroban_sdk::{contracttype, panic_with_error, Address, BytesN, Env};
 
 const LEDGERS_PER_DAY: u32 = 17_280;
-/// The longest the network keeps an entry without a new payment is 180 days. One that is
-/// not touched for that long is archived, not lost: the next step restores it.
-const TTL_EXTEND_TO: u32 = 179 * LEDGERS_PER_DAY;
-const TTL_THRESHOLD: u32 = TTL_EXTEND_TO - LEDGERS_PER_DAY;
+/// The network charges rent for what it keeps. New entries are paid for 120 days, and a
+/// step on a card tops that up once less than 30 are left. An entry that runs out is
+/// archived, not lost: the next step brings it back.
+const TTL_EXTEND_TO: u32 = 120 * LEDGERS_PER_DAY;
+const TTL_THRESHOLD: u32 = 30 * LEDGERS_PER_DAY;
 
 #[contracttype]
 enum Key {

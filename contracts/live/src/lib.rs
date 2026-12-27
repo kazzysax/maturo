@@ -37,10 +37,12 @@ const MAX_PAGE: u32 = 25;
 #[contract]
 pub struct LiveCards;
 
+// Comments on public calls use `//`: `///` would go into the file on the network, and the
+// network charges for every byte.
 #[contractimpl]
 impl LiveCards {
-    /// `referee_days`: how long a referee has before a dispute falls back to the payer.
-    /// `wait_days`: how long the key must fail to sell before the tokens can be taken.
+    // `referee_days`: how long a referee has before a dispute falls back to the payer.
+    // `wait_days`: how long the key must fail to sell before the tokens can be taken.
     #[allow(clippy::too_many_arguments)]
     pub fn __constructor(
         env: Env,
@@ -82,7 +84,7 @@ impl LiveCards {
 
     // ---- Issuing and signing a card ----
 
-    /// Issues a card and locks the payer's tokens behind it, in one step.
+    // Issues a card and locks the payer's tokens behind it, in one step.
     pub fn create(env: Env, payer: Address, terms: Terms, shares: i128) -> u64 {
         payer.require_auth();
         let config = store::config(&env);
@@ -167,8 +169,8 @@ impl LiveCards {
         id
     }
 
-    /// The supplier accepts the card as it is. The payer can no longer take the
-    /// tokens back without paying.
+    // The supplier accepts the card as it is. The payer can no longer take the
+    // tokens back without paying.
     pub fn sign(env: Env, id: u64) {
         let mut card = store::load(&env, id);
         card.supplier.require_auth();
@@ -184,7 +186,7 @@ impl LiveCards {
         .publish(&env);
     }
 
-    /// The payer takes everything back, as long as the supplier has not signed.
+    // The payer takes everything back, as long as the supplier has not signed.
     pub fn withdraw(env: Env, id: u64) {
         let mut card = store::load(&env, id);
         card.payer.require_auth();
@@ -195,8 +197,8 @@ impl LiveCards {
 
     // ---- Paying ----
 
-    /// Pays in dollars, all at once or in parts. Anyone may pay for the payer.
-    /// The last part unlocks every token. Also works after the date, until the key is used.
+    // Pays in dollars, all at once or in parts. Anyone may pay for the payer.
+    // The last part unlocks every token. Also works after the date, until the key is used.
     pub fn pay(env: Env, id: u64, from: Address, amount: i128) {
         from.require_auth();
         let mut card = store::load(&env, id);
@@ -220,7 +222,7 @@ impl LiveCards {
         finish_if_paid(&env, &mut card);
     }
 
-    /// Sends the owner dollars that their wallet could not take when they were paid.
+    // Sends the owner dollars that their wallet could not take when they were paid.
     pub fn collect(env: Env, id: u64) {
         let mut card = store::load(&env, id);
         expect(&env, card.held > 0, Error::WrongState);
@@ -232,8 +234,8 @@ impl LiveCards {
 
     // ---- The extension both sides signed ----
 
-    /// The payer asks for more time, within what the card allows. Nothing changes until
-    /// the owner accepts it. This also works after the end date, until the key is used.
+    // The payer asks for more time, within what the card allows. Nothing changes until
+    // the owner accepts it. This also works after the end date, until the key is used.
     pub fn ask_date(env: Env, id: u64, due: u64) {
         let mut card = store::load(&env, id);
         card.payer.require_auth();
@@ -249,7 +251,7 @@ impl LiveCards {
         store::save(&env, &card);
     }
 
-    /// The owner accepts the new date. `due` must match what was asked for.
+    // The owner accepts the new date. `due` must match what was asked for.
     pub fn accept_date(env: Env, id: u64, due: u64) {
         let mut card = store::load(&env, id);
         card.owner.require_auth();
@@ -277,7 +279,7 @@ impl LiveCards {
 
     // ---- While the card waits ----
 
-    /// The payer confirms the delivery. Nothing can stop the key after this.
+    // The payer confirms the delivery. Nothing can stop the key after this.
     pub fn confirm_goods(env: Env, id: u64) {
         let mut card = store::load(&env, id);
         card.payer.require_auth();
@@ -294,9 +296,9 @@ impl LiveCards {
 
     // ---- The key: after the end date ----
 
-    /// The owner turns the key: just enough tokens are sold for USDC to pay what is owed,
-    /// and the rest go back to the payer. Fails if the exchange pays less than the lowest
-    /// price on the card. It also finishes a split that could not be paid at once.
+    // The owner turns the key: just enough tokens are sold for USDC to pay what is owed,
+    // and the rest go back to the payer. Fails if the exchange pays less than the lowest
+    // price on the card. It also finishes a split that could not be paid at once.
     pub fn cash_out(env: Env, id: u64) {
         let mut card = store::load(&env, id);
         card.owner.require_auth();
@@ -305,8 +307,8 @@ impl LiveCards {
         finish_if_paid(&env, &mut card);
     }
 
-    /// If the tokens still cannot be sold some days later, the owner takes them instead,
-    /// at the lowest price both sides signed. The rest go back to the payer.
+    // If the tokens still cannot be sold some days later, the owner takes them instead,
+    // at the lowest price both sides signed. The rest go back to the payer.
     pub fn take_tokens(env: Env, id: u64) {
         let config = store::config(&env);
         let mut card = store::load(&env, id);
@@ -339,7 +341,7 @@ impl LiveCards {
         finish_if_paid(&env, &mut card);
     }
 
-    /// Or the owner puts the card up for sale, key included.
+    // Or the owner puts the card up for sale, key included.
     pub fn offer(env: Env, id: u64, price: i128) {
         let mut card = store::load(&env, id);
         card.owner.require_auth();
@@ -363,7 +365,7 @@ impl LiveCards {
         store::save(&env, &card);
     }
 
-    /// Pays the owner now and takes over the card. `price` must match what is on offer.
+    // Pays the owner now and takes over the card. `price` must match what is on offer.
     pub fn buy(env: Env, id: u64, buyer: Address, price: i128) {
         buyer.require_auth();
         let mut card = store::load(&env, id);
@@ -397,7 +399,7 @@ impl LiveCards {
 
     // ---- When something goes wrong ----
 
-    /// The payer stops the card. Not after confirming the delivery, and not once it is due.
+    // The payer stops the card. Not after confirming the delivery, and not once it is due.
     pub fn dispute(env: Env, id: u64) {
         let mut card = store::load(&env, id);
         card.payer.require_auth();
@@ -415,8 +417,8 @@ impl LiveCards {
         .publish(&env);
     }
 
-    /// The payer or the supplier suggests how much the supplier should get. When the
-    /// other one suggests the same amount, it is done. Zero cancels the card.
+    // The payer or the supplier suggests how much the supplier should get. When the
+    // other one suggests the same amount, it is done. Zero cancels the card.
     pub fn agree(env: Env, id: u64, who: Address, to_supplier: i128) {
         who.require_auth();
         let mut card = store::load(&env, id);
@@ -444,8 +446,8 @@ impl LiveCards {
         }
     }
 
-    /// The referee named on the card decides a dispute. The money can only go to the
-    /// supplier and the payer.
+    // The referee named on the card decides a dispute. The money can only go to the
+    // supplier and the payer.
     pub fn decide(env: Env, id: u64, to_supplier: i128) {
         let mut card = store::load(&env, id);
         card.referee.require_auth();
@@ -456,8 +458,8 @@ impl LiveCards {
 
     // ---- What anyone may press ----
 
-    /// Pays out a split that could not be paid at once, or ends a dispute nobody decided.
-    /// It can only pay the people on the card.
+    // Pays out a split that could not be paid at once, or ends a dispute nobody decided.
+    // It can only pay the people on the card.
     pub fn advance(env: Env, id: u64) -> State {
         let mut card = store::load(&env, id);
         let late = card.disputed_at + store::config(&env).referee_secs;
@@ -474,7 +476,7 @@ impl LiveCards {
         card.state
     }
 
-    /// Sends the payer tokens that could not be returned when the card closed.
+    // Sends the payer tokens that could not be returned when the card closed.
     pub fn claim_back(env: Env, id: u64) {
         let mut card = store::load(&env, id);
         expect(&env, is_closed(&card), Error::WrongState);
@@ -487,12 +489,12 @@ impl LiveCards {
         store::load(&env, id)
     }
 
-    /// Cards made so far. Ids run from 1 to this number.
+    // Cards made so far. Ids run from 1 to this number.
     pub fn count(env: Env) -> u64 {
         store::count(&env)
     }
 
-    /// Up to 25 cards, newest first, starting at `from`.
+    // Up to 25 cards, newest first, starting at `from`.
     pub fn page(env: Env, from: u64, limit: u32) -> Vec<Card> {
         let mut cards = Vec::new(&env);
         let mut id = from.min(store::count(&env));
@@ -503,12 +505,12 @@ impl LiveCards {
         cards
     }
 
-    /// How many tokens it takes to get this many dollars on the exchange right now.
+    // How many tokens it takes to get this many dollars on the exchange right now.
     pub fn quote(env: Env, dollars: i128) -> Option<i128> {
         pool::quote(&env, &store::config(&env), dollars)
     }
 
-    /// What all open cards can come to together. It never passes `max_open`.
+    // What all open cards can come to together. It never passes `max_open`.
     pub fn open_total(env: Env) -> i128 {
         store::open(&env)
     }
