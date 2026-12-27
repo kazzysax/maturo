@@ -1,5 +1,7 @@
 # For coding agents
 
+**How to run:** `npm install && npm run demo`. It uses Stellar testnet and needs no environment variables.
+
 - `npm install`, then `npm run typecheck`, `npm run build`, `npm test`.
 - `npm run demo` proves the whole story on testnet. Add `-- --local` for a network on this computer:
   `docker run -d -p 8000:8000 stellar/quickstart:testing --local --enable rpc,horizon,friendbot`

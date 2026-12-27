@@ -77,7 +77,9 @@ stateDiagram-v2
 | People | Test wallets made in your browser | Business checks, done by the fund |
 | Law | Not needed for test money | A lawyer's view on holding tokens as a guarantee, notice before a sale, and buying unpaid cards |
 
-## Quickstart
+## How to run
+
+You need Node 22.18 or newer. There are no environment variables to set and no keys to make.
 
 ```bash
 npm install
