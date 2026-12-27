@@ -53,16 +53,16 @@ On the copy of mainnet on December 27, 2026, an unpaid $500 card was paid in ful
 
 ## Putting it on mainnet
 
-You need the [Freighter](https://www.freighter.app) wallet, set to Mainnet, with enough XLM. Your key stays in Freighter. Nothing here asks for it, or for a recovery phrase.
+You need the [Freighter](https://www.freighter.app) wallet, set to Mainnet, with about 40 XLM. Your key stays in Freighter. Nothing here asks for it, or for a recovery phrase.
 
-1. On your own computer, run `npm install`, then `npm run dev`.
+1. On your own computer, get this branch with `git clone -b mainnet https://github.com/kazzysax/maturo`. In that folder, run `npm install`, then `npm run dev`.
 2. Open `http://localhost:5173/#/golive` and connect Freighter.
-3. Upload the contract. The network asks about 35 XLM for it. The button shows the exact price before you sign.
-4. Create the USTRY cards. Its price shows on the button too. You can stop here, and add CETES and USDY later the same way.
-5. Save `live-mainnet.json` into `deployments`. The live page at `#/live` then opens by itself.
+3. Upload the contract. On December 27, 2026 the network asked 35.13 XLM for it. The button shows the exact price before you sign.
+4. Create the USTRY cards. This should cost well under 1 XLM. An empty contract costs 0.02 XLM, and the exact price shows on the button once the upload is done. You can stop here, and add CETES and USDY later the same way.
+5. Save `live-mainnet.json` into `deployments`. The live page at `#/live` then opens in place of "Not live yet".
 6. Run `npm run live:verify`. It checks that the code and the settings on mainnet are the ones in this repo.
-7. Try one small card first, such as $5, between two wallets of your own.
+7. Try one small card first, such as $5. It needs three addresses: a payer with some USTRY and USDC, a supplier who can take USDC, and a referee.
 
 The wallet that creates the contracts keeps no power over them.
 
-**Rent.** Stellar charges rent for keeping code on the network. RENT_LINE The cards and the tokens behind them are never lost if it isn't paid. The next person to use a card pays it instead, so pay it before then.
+**Rent.** Stellar charges rent for keeping code on the network. The upload pays for 120 days, and most of its price is that rent. Renewing it should cost about the same again. The cards and the tokens behind them are never lost if it isn't paid. The next person to use a card pays it instead, so pay it before then.
