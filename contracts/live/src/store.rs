@@ -58,9 +58,13 @@ pub fn save(env: &Env, card: &Card) {
     let store = env.storage().persistent();
     store.set(&key, card);
     store.extend_ttl(&key, TTL_THRESHOLD, TTL_EXTEND_TO);
-    env.storage()
-        .instance()
-        .extend_ttl(TTL_THRESHOLD, TTL_EXTEND_TO);
+    // Only this contract's own entry. Rent for the code is far dearer, so it must never land
+    // on whoever happens to press a button on the wrong day.
+    env.deployer().extend_ttl_for_contract_instance(
+        env.current_contract_address(),
+        TTL_THRESHOLD,
+        TTL_EXTEND_TO,
+    );
 }
 
 pub fn invoice_in_use(env: &Env, payer: &Address, invoice: &BytesN<32>) -> bool {

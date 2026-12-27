@@ -27,8 +27,10 @@ The test version of Maturo uses a stand-in fund, because most real funds only le
 ## What it can't protect you from
 
 - **The tokens' companies.** Etherfuse and Ondo can freeze their tokens, or take them back, from any wallet and from this contract. If they do, a card waits or loses its cover. Tokens taken back from the contract hurt every open card for that token.
+- **Paying late.** Once the end date passes, the payer can lose up to the cushion they signed: 3% of the card with USTRY and USDY, 12% with CETES. Someone with enough money can push the exchange's price down for a moment, and the lowest price is the only thing that stops them. Paying before the end date avoids this completely.
 - **A price that really falls.** If a token drops below the lowest price and stays there, the holder gets the tokens, which are then worth less than the card. CETES is the likeliest.
 - **Mistakes in this code.** Nobody outside has checked it.
+- **Someone filling the limit.** A person who locks $10,000 of a token can use up that contract's whole limit until they take it back. Nobody's money is at risk, but new cards have to wait.
 - **The exchange's owners** can stop its pool or change its code. The card only lets it take one exact amount, and undoes the sale if too few dollars come back.
 - **The law.** The tokens are not for people in the United States. Holding tokens as a guarantee, and buying unpaid cards, may need a lawyer's view where you live.
 
@@ -62,3 +64,5 @@ You need the [Freighter](https://www.freighter.app) wallet, set to Mainnet, with
 7. Try one small card first, such as $5, between two wallets of your own.
 
 The wallet that creates the contracts keeps no power over them.
+
+**Rent.** Stellar charges rent for keeping code on the network. RENT_LINE The cards and the tokens behind them are never lost if it isn't paid. The next person to use a card pays it instead, so pay it before then.

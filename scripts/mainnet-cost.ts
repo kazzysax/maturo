@@ -1,6 +1,6 @@
 // Asks Stellar's mainnet what putting the live contract there costs. It sends nothing.
 import { readFileSync } from 'node:fs'
-import { Account, Address, BASE_FEE, Keypair, Networks, Operation, TransactionBuilder, hash, rpc } from '@stellar/stellar-sdk'
+import { Account, Address, BASE_FEE, Keypair, Networks, Operation, TransactionBuilder, hash, rpc, xdr } from '@stellar/stellar-sdk'
 
 // Creating a card contract can only be priced once its code is there. Until then, this prices
 // making an empty contract from code that is already on mainnet: Aquarius's USTRY pool.
@@ -21,6 +21,10 @@ for (const [name, url, passphrase] of [
   if (rpc.Api.isSimulationError(sim)) throw new Error(sim.error)
   console.log(`${name}: uploading ${wasm.length} bytes costs ${xlm(BigInt(sim.minResourceFee))}`)
   if (name !== 'mainnet') continue
+  // How long an upload is paid for before its rent is due again.
+  const id = xdr.ConfigSettingId.configSettingStateArchival
+  const key = xdr.LedgerKey.configSetting(new xdr.LedgerKeyConfigSetting({ configSettingId: id }))
+  console.log(`${name}: rent settings ${JSON.stringify((await server.getLedgerEntries(key)).entries[0]?.val)}`)
   const known = await server.getContractWasmByContractId(MAINNET_TOKENS[0]!.pool)
   const from = Keypair.random().publicKey()
   const make = Operation.createCustomContract({
