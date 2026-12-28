@@ -123,7 +123,7 @@ The [CI run](https://github.com/kazzysax/maturo/actions/workflows/ci.yml) on eve
 | People | Test wallets made in your browser | Business checks, done by the fund |
 | Law | Not needed for test money | A lawyer's view on holding tokens as a guarantee, notice before a sale, and buying unpaid cards |
 
-**Mainnet:** nothing is deployed there. A version for tokens that move freely, such as USTRY, is on the [mainnet branch](https://github.com/kazzysax/maturo/tree/mainnet). It passed its [checks on December 28, 2026](https://github.com/kazzysax/maturo/actions/runs/52385851586), on testnet and on a copy of mainnet. It has not been audited or run with real money. The results on this page are for `main`.
+**Mainnet:** nothing is deployed there. A version for tokens that move freely, such as USTRY, is on the [mainnet branch](https://github.com/kazzysax/maturo/tree/mainnet). It passed its [checks on December 28, 2026](https://github.com/kazzysax/maturo/actions/runs/52385851586), on testnet and on a copy of mainnet. It is still being tested: it has not been run with real money, and it gets an outside audit before real users. The results on this page are for `main`.
 
 ## Live on testnet
 
