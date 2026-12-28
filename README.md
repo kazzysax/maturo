@@ -38,13 +38,13 @@ The demo deploys its own fresh copy of the contracts. Testnet is wiped from time
 
 ## The problem
 
-Ada runs a pharmacy. She needs $500 of medicine today. Her money is in a tokenized fund that earns interest, and she has no dollars. Her supplier doesn't know her, so a promise to pay later isn't enough.
+Ada runs a pharmacy. She needs $500 of medicine today. Her money is in a tokenized fund that earns interest, and she has no dollars. Her regular supplier knows her, but a promise to pay later is still only a promise.
 
 She could sell the savings and lose the interest, or borrow against them and pay for the loan. With a card she does neither. The savings stay hers and go on earning, and they stand behind this one bill.
 
 | Who it is for | What the card does for them |
 |---|---|
-| A shop buying stock | Gets the goods now, and pays from its own sales |
+| A shop buying from its usual supplier | Gets the goods now, and pays from its own sales |
 | A client hiring a freelancer | Shows the money is there before the work starts, and keeps it earning until the work is due |
 | A crypto team paying a builder | Pays in dollars on the agreed date without selling its tokens first |
 | The person who gets paid | Can see the guarantee on the network, and doesn't need to trust the payer |
@@ -54,7 +54,7 @@ Real-world assets on Stellar [passed $6 billion on December 17, 2026](https://st
 ## How it works
 
 1. **Issue.** Ada writes the card: $500, who gets it, the end date, and how much more time is allowed. She locks about $510 of fund tokens behind it in the same step.
-2. **Sign.** Her supplier checks the card and the tokens, signs, and delivers.
+2. **Sign.** Her supplier checks the card and the tokens, signs, and hands over the goods.
 3. **Pay.** Ada pays in dollars by the end date, at once or in parts. The last part closes the card and every token comes back.
 4. **More time.** The card says from day one how long the date may move, and how often. She asks, the supplier signs, and the date moves.
 5. **The key.** If the end date passes unpaid, the key goes to the supplier. They cash out what is owed, or sell the card. The rest goes back to Ada.
