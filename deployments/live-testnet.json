@@ -1,55 +1,55 @@
 {
   "network": "testnet",
-  "deployedAt": "2026-12-27T20:57:31.919Z",
+  "deployedAt": "2026-12-28T21:13:27.004Z",
   "dollar": {
     "code": "USDC",
-    "issuer": "GDHVTDDA6CPXKRVRDHKWF3EQRWHUYZQCRP2D2SWZYSQFP2LMD3SSH3I7",
-    "contract": "CDGQDFWCKX36L2RJYVTQCIO5UMRDIVGNH3QFWJBCHSKJJG6AVCSL2CWL"
+    "issuer": "GDM6IDDIXERXLZFDWDC7UJF42U4OBRCA33ECWDGXQ3MPRCYCNDD7PMTV",
+    "contract": "CCP37VGC4HKTQ4W2ZNXWBWRESJH425DKHFCTED637ZMVATCUA5V255XD"
   },
   "wasm": "e37e6fabf6a16670804336a6498d69f386393447fdb2678e6933eb4831573e9f",
   "tokens": [
     {
       "code": "USTRY",
       "about": "A stand-in for US government debt",
-      "issuer": "GDHVTDDA6CPXKRVRDHKWF3EQRWHUYZQCRP2D2SWZYSQFP2LMD3SSH3I7",
-      "pool": "CBMG2PV5SHLOBC5WZNW2WBMFZFP5KP6RV4KTOBLCRXQ5Z6LN67V43LKM",
+      "issuer": "GDM6IDDIXERXLZFDWDC7UJF42U4OBRCA33ECWDGXQ3MPRCYCNDD7PMTV",
+      "pool": "CA5KUXC7XWOPFNLOFOMPPXFDH2JURGDMMQODNTUM4JNS2B7U4GDGI5BE",
       "cushionBps": 300,
-      "token": "CCNEBDLTHMRS6DF3TD3UZMKHZMMJEWRZ6ETIGIXCGHZ2YJZ5UOQ2VYQV",
-      "cards": "CCAM6J3OH4ZRLLLZSDAH5CDQZ4WVHSUXTRLNA6HDBW4BR2ZFS2ZSV7PY"
+      "token": "CDDTTX5PR46YUEQVXWMFAXJEAMD5CX36SKIR3O4LFITLSLPBFEZDL4S4",
+      "cards": "CDYIXPVJQBQDUDDXVJQXBREHVTHPSK3FR7MCZDPMB5CQIV66MKUXGMMG"
     }
   ],
   "transactions": [
     {
       "what": "Create the stand-in USDC",
-      "hash": "298ed5213877a93f2794e723f7c5ccd8edbc0eaf7b98bf0aefcae0606a1cdc17"
+      "hash": "33e525b12f41071b211389b95ef9ff77910c547ca8a07a843fba673ad53f89ed"
     },
     {
       "what": "Create the stand-in USTRY",
-      "hash": "f881d0222a0c2378825678d3287388c4101136ab382693c63fb399fe13203901"
+      "hash": "79b3adaa9a6b38d24cbd83d44f48efe5c80a02db856dca07c5224c7e787d1e1e"
     },
     {
       "what": "Upload the stand-in exchange",
-      "hash": "f4c83926acb009079fedc3927e0b4f17d7ab248a50d903c72a8fd51b4aafb8b4"
+      "hash": "0b2f807696ba35098e9e42f0f33c91fe5740c5c951ea3e96e4d74168454f75f9"
     },
     {
       "what": "Create the stand-in exchange",
-      "hash": "c4f4a857ff56501638f7bf68b5849fcc97507f1662061e998b03e113f4f02e97"
+      "hash": "355e87e2cdc9c7e1dd63e087fdc3a3c92fe4f1fbc9df65c9d2e9fc2d6cf76116"
     },
     {
       "what": "Fill it with dollars",
-      "hash": "0d6b7d1af29a7290cb66b40c67c0e494b3942fea099843f9bd9a2d213d127f21"
+      "hash": "61eefbb3dc8d6b612db24127dca85b8e1dac5f40d01b8b34b8838e9445b92437"
     },
     {
       "what": "Fill it with tokens",
-      "hash": "7f232e3989a1f25ae46b1180c9a3fa228b74271212512c3fd74cb372b365e8df"
+      "hash": "bdcd37f874f890555eba106b72c1f1062b9a96bde6bbd5576c7f5213d0e301fa"
     },
     {
       "what": "Upload the card contract",
-      "hash": "f8c8635c7242c7f63890af7106bbf2303a0c2524ed825eed3253807afdb160e8"
+      "hash": "c69739acf8bddcf92b6077a48fc50cd2671d09ee0739335c286d1bbc625ff640"
     },
     {
       "what": "Create the card contract",
-      "hash": "03eaff5f74b7a13d4d1c0106e4bf47a7a9e5284b85912b222c81df50c235e261"
+      "hash": "b1b9fba25b5a90388f50c5be89d092e5b4f651889dd44bab0c4726c570647734"
     }
   ]
 }
