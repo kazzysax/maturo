@@ -11,3 +11,4 @@ test_snapshots/
 deployments/local.json
 evidence/local-demo.json
 art/out/
+.vercel
