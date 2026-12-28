@@ -254,9 +254,6 @@ art/              the 3D pictures, made in Blender from code
 
 ## Tech stack
 
-<details>
-<summary>Layers, tools and versions</summary>
-
 | Layer | Tool | What it does here | Where |
 |---|---|---|---|
 | Network | Stellar testnet | Runs the contracts and keeps every signature and payment | [sdk/networks.ts](sdk/networks.ts) |
@@ -271,8 +268,6 @@ art/              the 3D pictures, made in Blender from code
 | Browser check | `playwright-core` 1.66 | Presses the real buttons against testnet and takes the pictures above | [scripts/browser.ts](scripts/browser.ts) |
 | Checks | GitHub Actions | Tests every push to `main`, and records testnet runs into the repo | [.github/workflows](.github/workflows) |
 | Pictures | Blender, from Python | The coins, the key and the lock | [art](art) |
-
-</details>
 
 ## Known limits
 
