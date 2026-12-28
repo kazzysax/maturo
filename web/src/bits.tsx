@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import brand from '../../brand.json'
-import { network } from './app/store.ts'
+import { network } from './app/shared.ts'
 
 /** A picture from web/public/art, made by art/scene.py. */
 export const art = (name: string) => `${import.meta.env.BASE_URL}art/${name}.webp`

@@ -1,5 +1,5 @@
-import { Asset, type Keypair } from '@stellar/stellar-sdk'
-import { Chain, ContractError, type Receipt, arg } from './chain.ts'
+import { Asset } from '@stellar/stellar-sdk'
+import { Chain, ContractError, type Receipt, type Signer, arg } from './chain.ts'
 import type { Deployment, Network } from './networks.ts'
 
 export const DOLLAR = 10_000_000n
@@ -131,27 +131,27 @@ export class CardApp {
   // ---- Getting ready ----
 
   /** Makes a test account that can receive test dollars. */
-  async openWallet(who: Keypair) {
+  async openWallet(who: Signer) {
     await this.chain.fund(who.publicKey())
     await this.chain.trust(who, this.asset)
   }
 
-  faucet(who: Keypair) {
+  faucet(who: Signer) {
     return this.chain.call<void>(who, this.at.fund, 'faucet', arg.address(who.publicKey()))
   }
 
-  joinFund(who: Keypair) {
+  joinFund(who: Signer) {
     return this.chain.call<void>(who, this.at.fund, 'join', arg.address(who.publicKey()))
   }
 
-  buyFund(who: Keypair, dollars: bigint) {
+  buyFund(who: Signer, dollars: bigint) {
     const args = [arg.address(who.publicKey()), arg.i128(dollars)]
     return this.chain.call<bigint>(who, this.at.fund, 'buy', ...args)
   }
 
   // ---- Cards ----
 
-  async createCard(payer: Keypair, terms: Terms, shares: bigint) {
+  async createCard(payer: Signer, terms: Terms, shares: bigint) {
     const packed = arg.struct({
       supplier: arg.address(terms.supplier),
       referee: arg.address(terms.referee),
@@ -175,53 +175,53 @@ export class CardApp {
     return { ...done, value: Number(done.value) }
   }
 
-  sign = (who: Keypair, id: number) => this.act(who, 'sign', id)
-  withdraw = (who: Keypair, id: number) => this.act(who, 'withdraw', id)
-  confirmGoods = (who: Keypair, id: number) => this.act(who, 'confirm_goods', id)
-  dispute = (who: Keypair, id: number) => this.act(who, 'dispute', id)
-  cancelOffer = (who: Keypair, id: number) => this.act(who, 'cancel_offer', id)
-  cashOut = (who: Keypair, id: number) => this.act(who, 'cash_out', id)
-  claimBack = (who: Keypair, id: number) => this.act(who, 'claim_back', id)
+  sign = (who: Signer, id: number) => this.act(who, 'sign', id)
+  withdraw = (who: Signer, id: number) => this.act(who, 'withdraw', id)
+  confirmGoods = (who: Signer, id: number) => this.act(who, 'confirm_goods', id)
+  dispute = (who: Signer, id: number) => this.act(who, 'dispute', id)
+  cancelOffer = (who: Signer, id: number) => this.act(who, 'cancel_offer', id)
+  cashOut = (who: Signer, id: number) => this.act(who, 'cash_out', id)
+  claimBack = (who: Signer, id: number) => this.act(who, 'claim_back', id)
 
-  offer(who: Keypair, id: number, price: bigint) {
+  offer(who: Signer, id: number, price: bigint) {
     return this.act(who, 'offer', id, arg.i128(price))
   }
 
-  buy(who: Keypair, id: number, price: bigint) {
+  buy(who: Signer, id: number, price: bigint) {
     return this.act(who, 'buy', id, arg.address(who.publicKey()), arg.i128(price))
   }
 
-  agree(who: Keypair, id: number, toSupplier: bigint) {
+  agree(who: Signer, id: number, toSupplier: bigint) {
     return this.act(who, 'agree', id, arg.address(who.publicKey()), arg.i128(toSupplier))
   }
 
-  decide(who: Keypair, id: number, toSupplier: bigint) {
+  decide(who: Signer, id: number, toSupplier: bigint) {
     return this.act(who, 'decide', id, arg.i128(toSupplier))
   }
 
-  topUp(who: Keypair, id: number, shares: bigint) {
+  topUp(who: Signer, id: number, shares: bigint) {
     return this.act(who, 'top_up', id, arg.address(who.publicKey()), arg.i128(shares))
   }
 
   /** Pays all or part of a card. The last part unlocks every token. */
-  pay(who: Keypair, id: number, amount: bigint) {
+  pay(who: Signer, id: number, amount: bigint) {
     return this.act(who, 'pay', id, arg.address(who.publicKey()), arg.i128(amount))
   }
 
-  askDate(who: Keypair, id: number, due: number) {
+  askDate(who: Signer, id: number, due: number) {
     return this.act(who, 'ask_date', id, arg.u64(due))
   }
 
-  acceptDate(who: Keypair, id: number, due: number) {
+  acceptDate(who: Signer, id: number, due: number) {
     return this.act(who, 'accept_date', id, arg.u64(due))
   }
 
   /** Collects cash the fund has paid out and sends it on. Anyone may. */
-  advance(who: Keypair, id: number): Promise<Receipt<State>> {
+  advance(who: Signer, id: number): Promise<Receipt<State>> {
     return this.chain.call<State>(who, this.at.cards, 'advance', arg.u64(id))
   }
 
-  private act(who: Keypair, method: string, id: number, ...rest: Parameters<Chain['call']>[3][]) {
+  private act(who: Signer, method: string, id: number, ...rest: Parameters<Chain['call']>[3][]) {
     return this.chain.call<void>(who, this.at.cards, method, arg.u64(id), ...rest)
   }
 
@@ -237,12 +237,16 @@ export class CardApp {
     return toCard(await this.chain.read<RawCard>(this.at.cards, 'card', arg.u64(id)))
   }
 
-  async latest(limit = 25): Promise<Card[]> {
-    const top = (1n << 62n) - 1n
+  latest(limit = 25): Promise<Card[]> {
+    return this.latestFrom((1n << 62n) - 1n, limit)
+  }
+
+  /** Up to 25 cards, newest first, starting at number `from`. */
+  async latestFrom(from: bigint | number, limit = 25): Promise<Card[]> {
     const raw = await this.chain.read<RawCard[]>(
       this.at.cards,
       'page',
-      arg.u64(top),
+      arg.u64(from),
       arg.u32(limit),
     )
     return raw.map(toCard)

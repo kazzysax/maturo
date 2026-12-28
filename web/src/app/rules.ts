@@ -1,5 +1,5 @@
 import { State, dollarsText, type Card, type Extension, type Rules } from '../../../sdk/cards.ts'
-import type { Role } from './store.ts'
+export type Role = 'payer' | 'supplier' | 'buyer' | 'referee'
 
 /** What anyone may do for this card right now. Null when there is nothing. */
 export function nextMove(card: Card, rules: Rules, now: number): string | null {
@@ -27,11 +27,11 @@ export const EXTENSIONS: { label: string; value: Extension }[] = [
   { label: '15 days, once', value: { times: 1, days: 15, fee: 0n } },
 ]
 
-export function moreTime(card: Card): string {
+export function moreTime(card: Card, span: (days: number) => string): string {
   const { times, days, fee } = card.extension
   if (times === 0) return 'None left'
   const often = times === 1 ? 'once' : `${times} times`
-  return `${days} days, ${often}${fee > 0n ? `, ${dollarsText(fee)} each` : ''}`
+  return `${span(days)}, ${often}${fee > 0n ? `, ${dollarsText(fee)} each` : ''}`
 }
 
 /** A card's own calendar: it starts today, and one day takes `daySecs` seconds. */

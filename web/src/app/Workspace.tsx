@@ -3,6 +3,7 @@ import { txLink } from '../../../sdk/networks.ts'
 import { dollarsText, worthOf } from '../../../sdk/cards.ts'
 import { Name, NetworkNote, art } from '../bits.tsx'
 import { CardView } from './CardView.tsx'
+import { DeskContext, type Desk } from './desk.ts'
 import { NewCard } from './NewCard.tsx'
 import { PRESSING, actionsFor, isOver, statusOf } from './rules.ts'
 import {
@@ -13,6 +14,9 @@ import {
   network,
   now,
   openWallets,
+  act,
+  nameOf,
+  takeSales,
   roleOf,
   startOver,
   useStore,
@@ -37,8 +41,37 @@ export function Workspace() {
       actionsFor(c, who, roleOf(c.owner), store.rules!, now()).some((s) => PRESSING.includes(s)),
     )
 
+  const desk = (): Desk => ({
+    live: false,
+    rules: store.rules!,
+    price: store.price!,
+    busy: store.busy,
+    history: store.history,
+    dollars: store.money.payer.dollars,
+    getDollars: {
+      label: 'Take in $1,000 of sales',
+      none: 'You have no dollars yet, only savings. Press this when your own sales come in, then pay the card.',
+      run: () => void takeSales(),
+    },
+    now,
+    you: (who) => PEOPLE[who].name,
+    name: nameOf,
+    payer: PEOPLE.payer.short,
+    supplier: PEOPLE.supplier.short,
+    signers: { payer: PEOPLE.payer.short, supplier: PEOPLE.supplier.short },
+    holder: (c) => roleOf(c.owner),
+    referee: (c) => nameOf(c.referee),
+    span: (days) => `${days} days`,
+    date: (unix) => new Date(unix * 1000).toLocaleDateString('en-GB'),
+    act,
+  })
+
   return (
     <div className="app">
+      <p className="walkthrough">
+        <b>Try without a wallet.</b> A walkthrough with made-up people and throwaway keys kept in this
+        browser. <a href="#/app">Use your own wallet</a>
+      </p>
       <header className="appbar">
         <Name />
         <div className="people" role="group" aria-label="Whose side you are on">
@@ -75,7 +108,9 @@ export function Workspace() {
               ))}
             </nav>
           )}
-          <CardView key={card.id} card={card} role={role} onRole={setRole} />
+          <DeskContext.Provider value={desk()}>
+            <CardView key={card.id} card={card} role={role} onRole={setRole} />
+          </DeskContext.Provider>
         </main>
       ) : (
         <main className="empty">

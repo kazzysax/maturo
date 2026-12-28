@@ -7,24 +7,15 @@ import {
   actionsFor,
   calendar,
   isOver,
+  type Role,
   keyIsOut,
   moreTime,
+  nextMove,
   statusOf,
   type Action,
 } from './rules.ts'
-import {
-  PEOPLE,
-  act,
-  app,
-  deployment,
-  nameOf,
-  network,
-  now,
-  roleOf,
-  takeSales,
-  useStore,
-  type Role,
-} from './store.ts'
+import { useDesk } from './desk.ts'
+import { app, deployment, network } from './shared.ts'
 
 /** Re-renders often while `on`, so the days and the interest move in front of you. */
 function useTicking(on: boolean) {
@@ -39,14 +30,16 @@ function useTicking(on: boolean) {
 
 interface Props {
   card: Card
-  role: Role
-  onRole: (role: Role) => void
+  /** Null when the person looking has no part in this card. */
+  role: Role | null
+  /** Only the walkthrough lets you change sides. */
+  onRole?: (role: Role) => void
 }
 
 export function CardView(props: Props) {
   const { card } = props
   useTicking(!isOver(card))
-  const time = now()
+  const time = useDesk().now()
   return (
     <article className="deal">
       <Stage card={card} time={time} />
@@ -62,32 +55,32 @@ export function CardView(props: Props) {
 // ---- The card, with the tokens behind it ----
 
 function Stage({ card, time }: { card: Card; time: number }) {
-  const rules = useStore().rules!
-  const days = calendar(card, rules)
-  const holder = nameOf(card.owner)
+  const desk = useDesk()
+  const days = calendar(card, desk.rules)
+  const holder = desk.name(card.owner)
   const out = keyIsOut(card, time)
   const cashing = card.order !== null && !isOver(card)
   const back =
     card.state === State.Paid || card.state === State.Cancelled || card.state === State.Split
   const mood = back ? 'back' : card.state === State.Short ? 'spent' : 'locked'
-  const locked = worthOf(card.shares, useStore().price!.value)
+  const locked = worthOf(card.shares, desk.price.value)
 
   const face: CardFace = {
     number: `No. ${String(card.id).padStart(4, '0')}`,
     amount: dollarsText(card.amount),
-    line: lineOf(card, days.date(days.total)),
+    line: lineOf(card, desk.live ? desk.date(card.due) : days.date(days.total)),
     rows: [
-      ['Goods from', nameOf(card.supplier)],
-      ['Owed by', nameOf(card.payer)],
+      ['Goods from', desk.name(card.supplier)],
+      ['Owed by', desk.name(card.payer)],
       isOver(card)
         ? ['Paid', dollarsText(card.paid)]
         : ['Behind it', cashing ? 'Being cashed out' : `${dollarsText(locked)} of fund tokens`],
       card.paid > 0n && !isOver(card)
         ? ['Still owed', dollarsText(card.owed)]
-        : ['More time', moreTime(card)],
+        : ['More time', moreTime(card, desk.span)],
     ],
-    payer: PEOPLE.payer.short,
-    supplier: PEOPLE.supplier.short,
+    payer: desk.signers.payer,
+    supplier: desk.signers.supplier,
     signed: {
       payer: true,
       supplier: card.state !== State.Issued && !(card.state === State.Cancelled && !card.disputedAt),
@@ -105,7 +98,7 @@ function Stage({ card, time }: { card: Card; time: number }) {
         <img className={out || cashing ? 'key out' : 'key'} src={art('key-honey')} alt="" />
       </div>
       <div className="caption">
-        <p aria-live="polite">{captionOf(card, out, holder)}</p>
+        <p aria-live="polite">{capital(captionOf(card, out, holder, desk.payer, desk.supplier))}</p>
         {!isOver(card) && card.state !== State.Settling && <Days card={card} time={time} />}
       </div>
     </div>
@@ -128,16 +121,17 @@ const STAMPS: Partial<Record<State, CardFace['stamp']>> = {
   [State.Disputed]: { word: 'Stopped', tone: 'bad' },
 }
 
-function captionOf(card: Card, out: boolean, holder: string) {
-  const { payer, supplier } = PEOPLE
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+function captionOf(card: Card, out: boolean, holder: string, payer: string, supplier: string) {
   switch (card.state) {
     case State.Issued:
-      return `${payer.short} has signed and locked the tokens. ${supplier.short} has not signed yet.`
+      return `${payer} has signed and locked the tokens. ${capital(supplier)} has not signed yet.`
     case State.Signed:
       if (card.order !== null) return `${holder} used the key. The fund is paying out just enough.`
       if (out) return `The date passed unpaid. ${holder} holds the key.`
-      if (!card.goodsOk) return `Both sides have signed. ${supplier.short} can deliver.`
-      return `Delivered. ${payer.short}’s tokens stay locked and keep earning.`
+      if (!card.goodsOk) return `Both sides have signed. ${capital(supplier)} can deliver.`
+      return `Delivered. ${payer}’s tokens stay locked and keep earning.`
     case State.Disputed:
       return 'The card is stopped until it is settled. The tokens stay where they are.'
     case State.Settling:
@@ -145,23 +139,40 @@ function captionOf(card: Card, out: boolean, holder: string) {
     case State.Paid:
       return card.shares > 0n
         ? 'Paid. Some tokens could not be sent back yet.'
-        : `Paid. ${payer.short}’s tokens are back, with the interest they earned.`
+        : `Paid. ${capital(payer)}’s tokens are back, with the interest they earned.`
     case State.Short:
-      return `The tokens could not cover it all. ${payer.short} still owes ${dollarsText(card.owed)}.`
+      return `The tokens could not cover it all. ${capital(payer)} still owes ${dollarsText(card.owed)}.`
     case State.Split:
-      return `Settled. The rest is back with ${payer.short}.`
+      return `Settled. The rest is back with ${payer}.`
     default:
-      return `Cancelled. Every token is back with ${payer.short}.`
+      return `Cancelled. Every token is back with ${payer}.`
   }
 }
 
 function Days({ card, time }: { card: Card; time: number }) {
-  const { rules, price } = useStore()
-  const days = calendar(card, rules!)
+  const { rules, price, live, date } = useDesk()
+  const days = calendar(card, rules)
   const today = Math.min(days.day(time), days.total)
   const late = Math.max(0, days.day(time) - days.total)
-  const worth = Number(worthOf(card.shares, price!.value)) / 1e7
-  const years = Math.max(0, time - card.created) / (rules!.daySecs * 365)
+  const worth = Number(worthOf(card.shares, price.value)) / 1e7
+  const years = Math.max(0, time - card.created) / (rules.daySecs * 365)
+  const earned = card.order === null && (
+    <span>
+      <b>+${(worth * (price.rateBps / 10_000) * years).toFixed(4)}</b> earned while locked
+    </span>
+  )
+  if (live) {
+    return (
+      <div className="days">
+        <p>
+          <span>
+            {time < card.due ? `${leftText(card.due - time)} left, until ${date(card.due)}` : `End date passed ${date(card.due)}`}
+          </span>
+          {earned}
+        </p>
+      </div>
+    )
+  }
   return (
     <div className="days">
       <div className="ticks" aria-hidden="true">
@@ -175,13 +186,20 @@ function Days({ card, time }: { card: Card; time: number }) {
             ? `${late} ${late === 1 ? 'day' : 'days'} past the end date`
             : `Day ${today} of ${days.total}`}
         </span>
-        {card.order === null && <span>
-          <b>+${(worth * (price!.rateBps / 10_000) * years).toFixed(4)}</b> earned while locked
-        </span>}
+        {earned}
       </p>
     </div>
   )
 }
+
+const leftText = (secs: number) =>
+  secs >= 172_800
+    ? `${Math.floor(secs / 86_400)} days`
+    : secs >= 7_200
+      ? `${Math.floor(secs / 3600)} hours`
+      : secs >= 120
+        ? `${Math.floor(secs / 60)} minutes`
+        : `${Math.max(1, Math.floor(secs))} seconds`
 
 // ---- What this person can do now ----
 
@@ -199,7 +217,7 @@ const PLAIN: Partial<Record<Action, Plain>> = {
     label: 'Sign the card',
     busy: 'Signing the card',
     done: 'Signed the card',
-    note: 'The tokens are locked for you. If the card is unpaid at the end date, you get the key. The fund then takes a day to pay out.',
+    note: 'The tokens are locked for you. If the card is unpaid at the end date, you get the key. The fund then takes a short while to pay out.',
     run: 'sign',
   },
   withdraw: {
@@ -229,7 +247,7 @@ const PLAIN: Partial<Record<Action, Plain>> = {
     label: 'Use the key',
     busy: 'Using the key',
     done: 'Used the key',
-    note: 'The fund turns just enough tokens into dollars and pays you in a day.',
+    note: 'The fund turns just enough tokens into dollars and pays you shortly after.',
     run: 'cashOut',
   },
   cancel_offer: {
@@ -251,13 +269,36 @@ const PLAIN: Partial<Record<Action, Plain>> = {
 
 function Steps(props: Props & { time: number }) {
   const { card, role, time } = props
-  const { rules, busy } = useStore()
-  const steps = actionsFor(card, role, roleOf(card.owner), rules!, time)
+  const desk = useDesk()
+  const { rules, busy } = desk
+  const steps = role ? actionsFor(card, role, desk.holder(card), rules, time) : []
+  const move = desk.live ? nextMove(card, rules, time) : null
+  if (desk.gate) {
+    return (
+      <section className="do" aria-label="What you can do">
+        {desk.gate}
+      </section>
+    )
+  }
   return (
     <section className="do" aria-label="What you can do">
-      <h2>{PEOPLE[role].name}</h2>
-      {steps.length === 0 && <Nothing {...props} />}
-      {steps.map((step) => {
+      {role && <h2>{desk.you(role)}</h2>}
+      {steps.length === 0 && !move && <Nothing {...props} />}
+      {move && role && (
+        <div className="step">
+          <button
+            className="button"
+            disabled={busy !== null}
+            onClick={() =>
+              void desk.act(role, 'Moving the card on', move, (key) => app!.advance(key, card.id), card.id)
+            }
+          >
+            Finish the payout
+          </button>
+          <p>The fund’s cash or a deadline is waiting. Anyone on the card may press this.</p>
+        </div>
+      )}
+      {role && steps.map((step) => {
         const plain = PLAIN[step]
         if (plain) {
           return (
@@ -266,12 +307,15 @@ function Steps(props: Props & { time: number }) {
                 className={plain.quiet ? 'button quiet' : 'button'}
                 disabled={busy !== null}
                 onClick={() =>
-                  void act(role, plain.busy, plain.done, (key) => app![plain.run](key, card.id), card.id)
+                  void desk.act(role, plain.busy, plain.done, (key) => app![plain.run](key, card.id), card.id)
                 }
               >
                 {plain.label}
               </button>
-              <p>{plain.note}</p>
+              <p>
+                {plain.note}
+                {step === 'sign' && desk.live && ` ${desk.referee(card)}`}
+              </p>
             </div>
           )
         }
@@ -287,27 +331,31 @@ function Steps(props: Props & { time: number }) {
 
 /** Says why there is nothing to press, and who to be instead. */
 function Nothing({ card, role, onRole, time }: Props & { time: number }) {
-  const { rules } = useStore()
-  const holder = roleOf(card.owner)
+  const desk = useDesk()
+  const holder = desk.holder(card)
   const others: Role[] = ['supplier', 'payer', 'buyer', 'referee']
-  const other = others.find(
-    (who) => who !== role && actionsFor(card, who, holder, rules!, time).length > 0,
-  )
+  const other =
+    onRole &&
+    others.find((who) => who !== role && actionsFor(card, who, holder, desk.rules, time).length > 0)
   const words = isOver(card)
     ? 'This card is closed.'
-    : card.order !== null || card.state === State.Settling
-      ? 'The fund is paying out. This takes a day.'
-      : card.state === State.Signed && role === 'supplier' && time < card.due
-        ? card.goodsOk
-          ? 'Wait to be paid. If the end date passes unpaid, you get the key.'
-          : `Deliver the goods, and ask ${PEOPLE.payer.short} to confirm. After that nothing can stop the card.`
-        : 'Nothing to do right now.'
+    : !role
+      ? `Your connected wallet has no part in this card. It was drafted for the supplier ${card.supplier}. If that is you, switch to that account in Freighter.`
+      : card.order !== null || card.state === State.Settling
+        ? 'The fund is paying out. This takes a short while.'
+        : card.state === State.Signed && role === 'supplier' && time < card.due
+          ? card.goodsOk
+            ? 'Wait to be paid. If the end date passes unpaid, you get the key.'
+            : `Deliver the goods, and ask ${desk.payer} to confirm. After that nothing can stop the card.`
+          : card.state === State.Issued && role === 'supplier'
+            ? 'The end date passed before this card was signed, so it can no longer be signed.'
+            : 'Nothing to do right now.'
   return (
     <div className="step">
-      <p className="calm">{words}</p>
+      <p className="calm wrapany">{words}</p>
       {other && !isOver(card) && (
         <button className="button quiet" onClick={() => onRole(other)}>
-          Switch to {PEOPLE[other].name}
+          Switch to {desk.you(other)}
         </button>
       )}
     </div>
@@ -315,24 +363,25 @@ function Nothing({ card, role, onRole, time }: Props & { time: number }) {
 }
 
 function Pay({ card }: { card: Card }) {
-  const { busy, money } = useStore()
+  const desk = useDesk()
+  const { busy } = desk
   const full = (Number(card.owed) / Number(DOLLAR)).toFixed(2)
   const [typed, setTyped] = useState<string | null>(null)
   const text = typed ?? full
   const value = parseDollars(text)
   const ok = value !== null && value > 0n && value <= card.owed
-  const short = ok && value > money.payer.dollars
+  const short = ok && value > desk.dollars
   const all = value === card.owed
-  if (money.payer.dollars === 0n || short) {
+  if (desk.dollars === 0n || short) {
     return (
       <div className="step">
-        <button className="button" disabled={busy !== null} onClick={() => void takeSales()}>
-          Take in $1,000 of sales
+        <button className="button" disabled={busy !== null} onClick={desk.getDollars.run}>
+          {desk.getDollars.label}
         </button>
         <p>
-          {money.payer.dollars === 0n
-            ? 'You have no dollars yet, only savings. Press this when your own sales come in, then pay the card.'
-            : `You have ${dollarsText(money.payer.dollars)}, which is less than that.`}
+          {desk.dollars === 0n
+            ? desk.getDollars.none
+            : `You have ${dollarsText(desk.dollars)}, which is less than that.`}
         </p>
       </div>
     )
@@ -344,7 +393,7 @@ function Pay({ card }: { card: Card }) {
         event.preventDefault()
         if (!ok) return
         const amount = dollarsText(value)
-        void act(
+        void desk.act(
           'payer',
           'Paying the card',
           `Paid ${amount}`,
@@ -381,28 +430,29 @@ function Pay({ card }: { card: Card }) {
 }
 
 function AskDate({ card }: { card: Card }) {
-  const { busy, rules } = useStore()
+  const desk = useDesk()
+  const { busy, rules } = desk
   const { days, fee } = card.extension
-  const later = card.due + days * rules!.daySecs
+  const later = card.due + days * rules.daySecs
   return (
     <div className="step">
       <button
         className="button quiet"
         disabled={busy !== null}
         onClick={() =>
-          void act(
+          void desk.act(
             'payer',
             'Asking for more time',
-            `Asked for ${days} more days`,
+            `Asked for ${desk.span(days)} more`,
             (key) => app!.askDate(key, card.id, later),
             card.id,
           )
         }
       >
-        Ask for {days} more days
+        Ask for {desk.span(days)} more
       </button>
       <p>
-        It’s on the card you both signed. The date moves only if {PEOPLE.supplier.short} signs again.
+        It’s on the card you both signed. The date moves only if {desk.supplier} signs again.
         {fee > 0n && ` It adds ${dollarsText(fee)}.`}
       </p>
     </div>
@@ -410,32 +460,34 @@ function AskDate({ card }: { card: Card }) {
 }
 
 function AcceptDate({ card, role }: { card: Card; role: Role }) {
-  const { busy, rules } = useStore()
-  const days = Math.round((card.newDue! - card.due) / rules!.daySecs)
+  const desk = useDesk()
+  const { busy, rules } = desk
+  const days = Math.round((card.newDue! - card.due) / rules.daySecs)
   return (
     <div className="step">
       <button
         className="button"
         disabled={busy !== null}
         onClick={() =>
-          void act(
+          void desk.act(
             role,
             'Signing the extension',
-            `Gave ${days} more days`,
+            `Gave ${desk.span(days)} more`,
             (key) => app!.acceptDate(key, card.id, card.newDue!),
             card.id,
           )
         }
       >
-        Sign for {days} more days
+        Sign for {desk.span(days)} more
       </button>
-      <p>{PEOPLE.payer.short} asked for this. The tokens stay locked until the new date.</p>
+      <p>{capital(desk.payer)} asked for this. The tokens stay locked until the new date.</p>
     </div>
   )
 }
 
 function Buy({ card }: { card: Card }) {
-  const { busy } = useStore()
+  const desk = useDesk()
+  const { busy } = desk
   const price = card.ask!
   return (
     <div className="step">
@@ -443,7 +495,7 @@ function Buy({ card }: { card: Card }) {
         className="button"
         disabled={busy !== null}
         onClick={() =>
-          void act(
+          void desk.act(
             'buyer',
             'Buying the card',
             `Bought the card for ${dollarsText(price)}`,
@@ -488,7 +540,8 @@ const ASK = {
 
 function Amount(props: { step: Action; card: Card; role: Role }) {
   const { card, role } = props
-  const { busy } = useStore()
+  const desk = useDesk()
+  const { busy } = desk
   const step = props.step as keyof typeof ASK
   const words = ASK[step]
   const [text, setText] = useState(() =>
@@ -497,7 +550,7 @@ function Amount(props: { step: Action; card: Card; role: Role }) {
   const value = parseDollars(text)
   const least = step === 'offer' ? 1n : 0n
   const ok = value !== null && value >= least && value <= card.owed
-  const theirs = step === 'agree' && card.splitBy !== null && roleOf(card.splitBy) !== role
+  const theirs = step === 'agree' && card.splitBy !== null && desk.name(card.splitBy) !== 'You'
   const same = theirs && value === card.splitAmount
   return (
     <form
@@ -507,12 +560,12 @@ function Amount(props: { step: Action; card: Card; role: Role }) {
         if (!ok) return
         const amount = dollarsText(value)
         const done = same ? `Agreed on ${amount}` : words.done(amount)
-        void act(role, words.busy, done, (key) => app![step](key, card.id, value), card.id)
+        void desk.act(role, words.busy, done, (key) => app![step](key, card.id, value), card.id)
       }}
     >
       {step === 'agree' && card.splitBy !== null && (
         <p className="calm">
-          {nameOf(card.splitBy)} suggests {dollarsText(card.splitAmount)} for the supplier.
+          {card.splitBy === card.payer ? capital(desk.payer) : capital(desk.supplier)} suggests {dollarsText(card.splitAmount)} for the supplier.
         </p>
       )}
       <label htmlFor={`${step}-amount`}>{words.label}</label>
@@ -534,7 +587,7 @@ function Amount(props: { step: Action; card: Card; role: Role }) {
           ? `Pick an amount up to ${dollarsText(card.owed)}.`
           : step === 'offer'
             ? 'A buyer pays you at once and waits for the fund instead of you.'
-            : `The other ${dollarsText(card.owed - value)} goes back to ${PEOPLE.payer.short}.`}
+            : `The other ${dollarsText(card.owed - value)} goes back to ${desk.payer}.`}
       </p>
     </form>
   )
@@ -543,7 +596,7 @@ function Amount(props: { step: Action; card: Card; role: Role }) {
 // ---- The record ----
 
 function History({ card }: { card: Card }) {
-  const { history } = useStore()
+  const { history } = useDesk()
   const mine = history.filter((entry) => entry.card === card.id)
   if (mine.length === 0) return null
   return (
@@ -573,17 +626,18 @@ function History({ card }: { card: Card }) {
 }
 
 function Details({ card }: { card: Card }) {
-  const time = now()
+  const desk = useDesk()
+  const time = desk.now()
   const link = contractLink(network, deployment!.cards)
   return (
     <details>
       <summary>More about this card</summary>
       <dl>
         <Row name="Status">{statusOf(card, time)}</Row>
-        <Row name="Holder">{nameOf(card.owner)}</Row>
-        <Row name="Referee">{nameOf(card.referee)}</Row>
+        <Row name="Holder">{desk.name(card.owner)}</Row>
+        <Row name="Referee">{desk.referee(card)}</Row>
         <Row name="Delivery">{card.goodsOk ? 'Confirmed' : 'Not confirmed'}</Row>
-        <Row name="More time left">{moreTime(card)}</Row>
+        <Row name="More time left">{moreTime(card, desk.span)}</Row>
         {card.ask !== null && <Row name="For sale at">{dollarsText(card.ask)}</Row>}
         <Row name="Invoice fingerprint">
           <code title={card.invoice}>{card.invoice.slice(0, 12)}…</code>

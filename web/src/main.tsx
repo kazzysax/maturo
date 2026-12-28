@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client'
 import brand from '../../brand.json'
 import { Landing } from './Landing.tsx'
 import { Workspace } from './app/Workspace.tsx'
+import { Live, routeOf } from './live/Live.tsx'
 
 function useHash() {
   const [hash, setHash] = useState(location.hash)
@@ -17,12 +18,15 @@ function useHash() {
 }
 
 function App() {
-  const inApp = useHash().startsWith('#/app')
+  const hash = useHash()
+  const walkthrough = hash.startsWith('#/try')
+  const inApp = walkthrough || /^#\/(app|new|card\/)/.test(hash)
   useEffect(() => {
     document.title = inApp ? `${brand.name}: contract cards` : `${brand.name}. ${brand.about}`
     scrollTo(0, 0)
-  }, [inApp])
-  return inApp ? <Workspace /> : <Landing />
+  }, [inApp, hash])
+  if (walkthrough) return <Workspace />
+  return inApp ? <Live route={routeOf(hash)} /> : <Landing />
 }
 
 createRoot(document.getElementById('root')!).render(

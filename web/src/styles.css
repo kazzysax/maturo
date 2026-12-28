@@ -1049,6 +1049,111 @@ fieldset {
   gap: 1rem;
 }
 
+/* ---- The connected wallet ---- */
+
+.pitch .try {
+  display: block;
+  margin-top: 1rem;
+}
+.pill {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #fdecd2;
+  font-size: 0.875rem;
+}
+.who {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.banner,
+.walkthrough {
+  margin-block: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: #fdecd2;
+}
+.app main.narrow,
+.app main.home {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  width: min(760px, 100%);
+  margin-inline: auto;
+  padding-block: 1rem 6rem;
+}
+.listhead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+.mycards {
+  display: grid;
+  gap: 0.6rem;
+}
+.mycards a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.1rem 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+  background: var(--paper);
+  text-decoration: none;
+}
+.mycards b {
+  grid-row: span 2;
+  align-self: center;
+  min-width: 6.5em;
+  font-size: 1.25rem;
+}
+.mycards em {
+  color: var(--ink-2);
+  font-style: normal;
+}
+.mycards .over {
+  opacity: 0.65;
+}
+.draft {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  border-radius: 24px;
+  background: var(--paper);
+}
+.draft label,
+.draft legend {
+  margin-top: 0.6rem;
+}
+.draft .choices {
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+}
+.draft .choices label {
+  margin: 0;
+}
+.share,
+.invoice {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 1rem;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: var(--paper);
+}
+.share input {
+  min-width: 0;
+}
+.app .days p {
+  flex-wrap: wrap;
+}
+.days p > span:first-child {
+  white-space: normal;
+}
+.wrapany {
+  overflow-wrap: anywhere;
+}
+
 /* ---- Smaller screens ---- */
 
 @media (max-width: 1080px) {

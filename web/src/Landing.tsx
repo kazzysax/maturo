@@ -1,6 +1,7 @@
 import brand from '../../brand.json'
 import { ContractCard } from './ContractCard.tsx'
 import { Name, NetworkNote, art } from './bits.tsx'
+import { connect } from './live/session.ts'
 
 const MOMENTS = [
   {
@@ -82,8 +83,8 @@ export function Landing() {
             <a href="#trouble" onClick={jump('trouble')}>
               If things go wrong
             </a>
-            <a className="button small" href="#/app">
-              Open the app
+            <a className="button small" href="#/app" onClick={() => void connect()}>
+              Connect wallet
             </a>
           </nav>
         </header>
@@ -97,8 +98,11 @@ export function Landing() {
             For a business with savings on Stellar and no dollars today. A contract card puts those
             savings behind your word, so your supplier can deliver.
           </p>
-          <a className="button big" href="#/app">
-            Issue a card with test money
+          <a className="button big" href="#/app" onClick={() => void connect()}>
+            Connect wallet
+          </a>
+          <a className="try" href="#/try">
+            Try without a wallet
           </a>
         </div>
       </div>
@@ -125,13 +129,13 @@ export function Landing() {
                 amount: '$500.00',
                 line: 'Pay by 25 January',
                 rows: [
-                  ['Goods from', 'Udi Medical Supply'],
-                  ['Owed by', 'Ada’s Pharmacy'],
+                  ['Goods from', 'Your supplier'],
+                  ['Owed by', 'You'],
                   ['Behind it', '510 fund tokens'],
                   ['More time', '15 days, once'],
                 ],
-                payer: 'Ada',
-                supplier: 'Udi',
+                payer: 'You',
+                supplier: 'Supplier',
                 signed: { payer: true, supplier: true },
               }}
             />
@@ -198,11 +202,11 @@ export function Landing() {
             <p>
               The fund and the dollars. Real funds only accept investors they have approved, so ours
               copies their rules: approved wallets, a rising price and a payout delay. One day lasts
-              ten seconds, so you can watch a whole month.
+              ten seconds, so interest grows much faster than real.
             </p>
           </div>
-          <a className="button big" href="#/app">
-            Play both sides of a card
+          <a className="button big" href="#/app" onClick={() => void connect()}>
+            Connect wallet
           </a>
         </section>
       </main>

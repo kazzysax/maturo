@@ -26,7 +26,7 @@ async function open(name: string, width: number, height: number) {
     await page.getByText(words).first().waitFor()
     console.log(`${name}: saw "${words}"`)
   }
-  await page.goto(`${url}#/app`)
+  await page.goto(`${url}#/try`)
   await press('Make the test wallets')
   await see('Ada needs $500')
   return { page, press, see }

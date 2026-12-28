@@ -1,11 +1,13 @@
 import { Keypair } from '@stellar/stellar-sdk'
 import { useSyncExternalStore } from 'react'
-import { NETWORKS, type Deployment, type NetworkName } from '../../../sdk/networks.ts'
-import { DOLLAR, State, CardApp, explain, type Card, type Price, type Rules } from '../../../sdk/cards.ts'
-import { nextMove } from './rules.ts'
+import type { Signer } from '../../../sdk/chain.ts'
+import { app, deployment, network } from './shared.ts'
+import { DOLLAR, State, explain, type Card, type Price, type Rules } from '../../../sdk/cards.ts'
+import { nextMove, type Role } from './rules.ts'
+import type { Entry } from './desk.ts'
 
-export const ROLES = ['payer', 'supplier', 'buyer', 'referee'] as const
-export type Role = (typeof ROLES)[number]
+export const ROLES: readonly Role[] = ['payer', 'supplier', 'buyer', 'referee']
+export type { Role }
 
 export const PEOPLE: Record<Role, { name: string; short: string; job: string }> = {
   payer: { name: 'Ada’s Pharmacy', short: 'Ada', job: 'needs the goods' },
@@ -14,21 +16,7 @@ export const PEOPLE: Record<Role, { name: string; short: string; job: string }> 
   referee: { name: 'Ngozi', short: 'Ngozi', job: 'settles disputes' },
 }
 
-const chosen = (import.meta.env.VITE_NETWORK ?? 'testnet') as NetworkName
-export const network = NETWORKS[chosen] ?? NETWORKS.testnet
-const files = import.meta.glob<Deployment>('../../../deployments/*.json', {
-  eager: true,
-  import: 'default',
-})
-export const deployment = files[`../../../deployments/${network.name}.json`] ?? null
-
-export interface Entry {
-  card: number
-  who: string
-  what: string
-  hash: string
-  at: number
-}
+export { app, deployment, network }
 
 interface Snapshot {
   /** Test wallets: not made yet, being made, or ready. */
@@ -82,7 +70,6 @@ export const useStore = () =>
     () => state,
   )
 
-export const app = deployment ? new CardApp(network, deployment) : null
 const slot = `cards:${network.name}:${deployment?.cards ?? 'none'}`
 let wallets: Wallets | null = null
 /** Network time minus this computer's time, in seconds. */
@@ -126,7 +113,7 @@ export async function openWallets() {
     ) as Wallets
     const done = (what: string) => set({ opened: [...state.opened, what] })
     await Promise.all([
-      ...ROLES.map((role) => app.openWallet(made[role])),
+      ...ROLES.map((role) => app!.openWallet(made[role])),
       app.chain.fund(made.helper.publicKey()),
     ])
     done('wallets')
@@ -169,8 +156,8 @@ export async function refresh(fresh = false) {
       state.rules ?? app.rules(),
       ...ROLES.map(async (role) => {
         const who = addressOf(role)
-        const tokens = role === 'payer' ? app.tokens(who) : Promise.resolve(0n)
-        return { dollars: await app.dollars(who), tokens: await tokens }
+        const tokens = role === 'payer' ? app!.tokens(who) : Promise.resolve(0n)
+        return { dollars: await app!.dollars(who), tokens: await tokens }
       }),
     ])
     if (reading !== mineOnly) return
@@ -253,7 +240,7 @@ export async function act(
   role: Role,
   label: string,
   done: string,
-  job: (key: Keypair) => Promise<{ hash: string; value: unknown }>,
+  job: (key: Signer) => Promise<{ hash: string; value: unknown }>,
   card?: number,
 ): Promise<unknown> {
   if (state.busy) return undefined
