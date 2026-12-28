@@ -1,0 +1,98 @@
+{
+  "app": "http://localhost:4173/",
+  "ran": "2026-12-28T22:37:57.870Z",
+  "wallet": "Test shim for the Freighter API, not the real extension",
+  "payer": "GDPKMXEJYWOJ3SUA4CC6U5UJNFPMP2PTVSJCCYDYZ2GAIAE7J6OW5QXK",
+  "link": "http://localhost:4173/#/card/9?n=INV-305260",
+  "transactions": [
+    {
+      "card": 0,
+      "who": "GDPK…5QXK",
+      "what": "Allow test dollars (approve in Freighter)",
+      "hash": "ba1c29309a32fa916d6df9221ccc6f2a7e1a55dbb5fa8bd1627e2e224df4fa4a",
+      "at": 1798497273385
+    },
+    {
+      "card": 0,
+      "who": "GDPK…5QXK",
+      "what": "Join the stand-in fund (approve in Freighter)",
+      "hash": "3170291221f2b3055fb206f3de01e7aa201fbb09a957779d3984ac96b83cdbd9",
+      "at": 1798497277890
+    },
+    {
+      "card": 0,
+      "who": "GDPK…5QXK",
+      "what": "Take $1,000 test dollars (approve in Freighter)",
+      "hash": "06b3e6c490a916ecb330e9193cfd04260b591cca7c93f69afd33290417c36b5d",
+      "at": 1798497283711
+    },
+    {
+      "card": 0,
+      "who": "GDPK…5QXK",
+      "what": "Take $1,000 test dollars (approve in Freighter)",
+      "hash": "e59450f1db02a528b8aa085c667cc9faf937c19fc6568f596017045d1ec24740",
+      "at": 1798497287489
+    },
+    {
+      "card": 0,
+      "who": "GDPK…5QXK",
+      "what": "Put $1,500 into the fund (approve in Freighter)",
+      "hash": "2138cf38a209478b183aa504a2d37e8ca6f47dec52ec8a7b682a08de8cd2c523",
+      "at": 1798497293741
+    },
+    {
+      "card": 9,
+      "who": "GDPK…5QXK",
+      "what": "Issued the card and locked the tokens",
+      "hash": "e70fd3cde6962c610f2a39e515346c4e05b0d42fdcfcddfb3bbdb13cc38825fa",
+      "at": 1798497323959
+    },
+    {
+      "card": 9,
+      "who": "GDPK…5QXK",
+      "what": "Confirmed the delivery",
+      "hash": "b7c1ecd042df3d4498d22ff82edbc251923b8e65c46063c5561e9509418d74ba",
+      "at": 1798497437676
+    },
+    {
+      "card": 9,
+      "who": "GDPK…5QXK",
+      "what": "Paid $500.00",
+      "hash": "7a2a8155915aba047bacaa1a3098b23b389d83f25c2414afdc8a228e1a994984",
+      "at": 1798497442859
+    },
+    {
+      "card": 0,
+      "who": "GC2B…IDMP",
+      "what": "Allow test dollars (approve in Freighter)",
+      "hash": "e4e859e0d513ce8d6f639c25cb42108fa7c70fd3178b8f8eecbd5b063c03d8fe",
+      "at": 1798497418059
+    },
+    {
+      "card": 9,
+      "who": "GC2B…IDMP",
+      "what": "Signed the card",
+      "hash": "d7283c648ca87c43a75e73400ca192fec586d8af191b5cb722bfc8ff16307c04",
+      "at": 1798497429138
+    }
+  ],
+  "screenshots": [
+    "evidence/wallet/desktop-front.png",
+    "evidence/wallet/desktop-no-extension.png",
+    "evidence/wallet/phone-front.png",
+    "evidence/wallet/phone-no-extension.png",
+    "evidence/wallet/desktop-new-wallet.png",
+    "evidence/wallet/desktop-tokens.png",
+    "evidence/wallet/desktop-draft.png",
+    "evidence/wallet/desktop-issued.png",
+    "evidence/wallet/phone-link-before-connect.png",
+    "evidence/wallet/phone-signed.png",
+    "evidence/wallet/desktop-paid.png",
+    "evidence/wallet/phone-paid.png",
+    "evidence/wallet/desktop-my-cards.png",
+    "evidence/wallet/phone-my-cards.png",
+    "evidence/wallet/phone-draft.png",
+    "evidence/wallet/phone-fresh-device.png"
+  ],
+  "problems": []
+}
