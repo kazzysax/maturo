@@ -102,7 +102,7 @@ sha256sum onchain.wasm
 # 8141ba67e66effa6ca99f7dc027d06471253e5f25f82fa5abcd4d2d5094b0bb1
 ```
 
-The [CI run](https://github.com/kazzysax/maturo/actions/workflows/ci.yml) on every push checks the format, runs the linter with warnings as errors, runs all 48 tests, and builds the web page. The [testnet run](evidence/testnet-demo.json) was made and [saved](https://github.com/kazzysax/maturo/commit/5be5d4b) by a [workflow](.github/workflows/testnet.yml), not typed by hand.
+The [CI run](https://github.com/kazzysax/maturo/actions/workflows/ci.yml) on every push to `main` checks the format, runs the linter with warnings as errors, runs all 48 tests, and builds the web page. The [testnet run](evidence/testnet-demo.json) was made and [saved](https://github.com/kazzysax/maturo/commit/5be5d4b) by a [workflow](.github/workflows/testnet.yml), not typed by hand.
 
 ## Live on testnet
 
@@ -225,7 +225,7 @@ All of them are in [contracts/cards/src/test.rs](contracts/cards/src/test.rs).
 | Web page | React 19, Vite 8 | Shows the card, the coins behind it and only what this person can do now | [web/src](web/src) |
 | Scripts | Node 22.18, which runs TypeScript as it is | Deploy, demo and verify, with no build step | [scripts](scripts) |
 | Browser check | `playwright-core` 1.66 | Presses the real buttons against testnet and takes the pictures above | [scripts/browser.ts](scripts/browser.ts) |
-| Checks | GitHub Actions | Tests every push, and records testnet runs into the repo | [.github/workflows](.github/workflows) |
+| Checks | GitHub Actions | Tests every push to `main`, and records testnet runs into the repo | [.github/workflows](.github/workflows) |
 | Pictures | Blender, from Python | The coins, the key and the lock | [art](art) |
 
 ## How it meets the criteria
@@ -286,7 +286,7 @@ deployments/      the addresses on testnet, with each transaction
 evidence/         what each run did, with every transaction
 docs/             how it is built, and why
 art/              the 3D pictures, made in Blender from code
-.github/          the checks that run on every push
+.github/          the checks that run on `main`, and the testnet runs
 ```
 
 | Read | For |
