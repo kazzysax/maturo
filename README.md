@@ -8,7 +8,7 @@ Built for Stellar Hacks: Full Orbit · Team @kazzysax · License MIT · Runs on 
 
 [![CI](https://github.com/kazzysax/maturo/actions/workflows/ci.yml/badge.svg)](https://github.com/kazzysax/maturo/actions/workflows/ci.yml)
 
-Live app: {SITE}
+**Live app:** https://maturo-nine.vercel.app (testnet; first-time wallet setup takes about a minute)
 
 **Judges, start here.** No install: open [one real payment](https://stellar.expert/explorer/testnet/tx/4c2508321f6d75be04b8f0cf8d2a1fd3e5d84e424dcf767e33e98cc40c80b8ba), where Ada's last $300 and all her tokens move in one transaction. With Node 22.18: `npm install && npm run verify` checks that the code on testnet is the code in this repo.
 
@@ -133,7 +133,7 @@ The [CI run](https://github.com/kazzysax/maturo/actions/workflows/ci.yml) on eve
 | Stand-in fund | [`CAD5SZ4PQ6QO36IOKB7TM6RXQXU44JVZWNIZZRXLH7PD2RED3JTMNMQO`](https://stellar.expert/explorer/testnet/contract/CAD5SZ4PQ6QO36IOKB7TM6RXQXU44JVZWNIZZRXLH7PD2RED3JTMNMQO) | `38b8da333ebbdcd4…` |
 | Test dollar | [`CBNMPFFJD52B2PCSSFB7VG6Y2S6ALM4O5A5E2OOTHUFHACUIZWVVZFL7`](https://stellar.expert/explorer/testnet/contract/CBNMPFFJD52B2PCSSFB7VG6Y2S6ALM4O5A5E2OOTHUFHACUIZWVVZFL7) | Stellar's own asset contract |
 
-Deployed on December 26, 2026. The full hashes are in [contracts/wasm/SHA256SUMS](contracts/wasm/SHA256SUMS), and each deployment transaction is in [deployments/testnet.json](deployments/testnet.json). Nothing is on Stellar mainnet. There is no video.
+Deployed on December 26, 2026. The full hashes are in [contracts/wasm/SHA256SUMS](contracts/wasm/SHA256SUMS), and each deployment transaction is in [deployments/testnet.json](deployments/testnet.json). Nothing is on Stellar mainnet. The web page is hosted at https://maturo-nine.vercel.app. There is no video.
 
 ## Why it needs Stellar
 
