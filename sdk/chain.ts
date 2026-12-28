@@ -114,9 +114,9 @@ export class Chain {
   }
 
   private async once<T>(signer: Signer, op: xdr.Operation): Promise<Receipt<T>> {
-    const source = await this.server.getAccount(signer.publicKey())
+    const source = await patiently(() => this.server.getAccount(signer.publicKey()))
     const draft = this.builder(source).addOperation(op).setTimeout(timeFor(signer)).build()
-    const sim = await this.server.simulateTransaction(draft)
+    const sim = await patiently(() => this.server.simulateTransaction(draft))
     if (rpc.Api.isSimulationError(sim)) throw contractError(sim.error)
     const tx = rpc.assembleTransaction(draft, sim).build()
     return this.submit<T>(tx, signer)
@@ -186,6 +186,24 @@ export class Chain {
     const next = before.catch(() => undefined).then(job)
     this.queues.set(key, next)
     return next
+  }
+}
+
+/**
+ * The public test server now and then drops a request, or has not yet seen a new account.
+ * Nothing has been sent at this point, so asking again is safe.
+ */
+async function patiently<T>(ask: () => Promise<T>, tries = 4): Promise<T> {
+  for (let n = 1; ; n += 1) {
+    try {
+      return await ask()
+    } catch (error) {
+      if (n >= tries) {
+        if (error instanceof Error) throw error
+        throw new Error('The network did not answer. Check your connection.')
+      }
+      await new Promise((done) => setTimeout(done, 1000 * n))
+    }
   }
 }
 
