@@ -10,6 +10,8 @@ Built for Stellar Hacks: Full Orbit · Team @kazzysax · License MIT · Runs on 
 
 **Live app:** https://maturo-nine.vercel.app (testnet; first-time wallet setup takes about a minute)
 
+**Use it with your own wallet** (on the `wallet` branch until it is merged): install [Freighter](https://www.freighter.app) on a computer, switch it to Testnet, press **Connect wallet**, then **Get test tokens**. Draft a card with your supplier's address, send them the link, and pay when you're ready. **Try without a wallet** plays the same card with made-up people.
+
 **Judges, start here.** No install: open [one real payment](https://stellar.expert/explorer/testnet/tx/4c2508321f6d75be04b8f0cf8d2a1fd3e5d84e424dcf767e33e98cc40c80b8ba), where Ada's last $300 and all her tokens move in one transaction. With Node 22.18: `npm install && npm run verify` checks that the code on testnet is the code in this repo.
 
 [Results](#results) · [Your criteria](#how-it-meets-the-criteria) · [Verify it yourself](#verify-it-yourself) · [What is real and what is not](#what-is-real-and-what-is-not-yet) · [Run it](#run-it)
@@ -120,7 +122,7 @@ The [CI run](https://github.com/kazzysax/maturo/actions/workflows/ci.yml) on eve
 | Fund | A stand-in we wrote, in [contracts/fund](contracts/fund). It has approved holders, a rising price, a payout delay and a freeze switch, like real ones | An agreement with a real fund, and its approval of the card contract |
 | Dollars | A test dollar we issue | USDC, or the stablecoin the fund pays in |
 | Time | One fund day lasts 8 seconds in the demo and 10 on the web page | Real working days |
-| People | Test wallets made in your browser | Business checks, done by the fund |
+| People | Your own Freighter wallet, or made-up people in the walkthrough | Business checks, done by the fund |
 | Law | Not needed for test money | A lawyer's view on holding tokens as a guarantee, notice before a sale, and buying unpaid cards |
 
 **Mainnet:** nothing is deployed there. A version for tokens that move freely, such as USTRY, is on the [mainnet branch](https://github.com/kazzysax/maturo/tree/mainnet). It passed its [checks on December 28, 2026](https://github.com/kazzysax/maturo/actions/runs/52385851586), on testnet and on a copy of mainnet. It is still being tested: it has not been run with real money, and it gets an outside audit before real users. The results on this page are for `main`.
@@ -208,15 +210,23 @@ You need Node 22.18 or newer. There are no environment variables to set and no k
 git clone https://github.com/kazzysax/maturo && cd maturo
 npm install
 npm run demo        # plays every story on testnet, with its own copy of the contracts
-npm run dev         # opens the web page, where you can play every side of a card
+npm run dev         # opens the web page; connect Freighter (Testnet), or "Try without a wallet"
 npm run verify      # checks that the code on testnet is the code in this repo
 npm run deploy      # puts a new shared copy on testnet
+npm run wallet-e2e  # two wallets on the built page: needs Chrome, `npm run build && npx vite preview`
 npm test            # 48 contract tests, needs Rust
 ```
 
 Add `-- --local` to `demo` or `deploy` to use a Stellar network on your own computer. [AGENTS.md](AGENTS.md) says how to start one, and [docs/USING.md](docs/USING.md) goes through the web page, page by page.
 
 ![Issuing a card, signing it, holding the key and being paid, on a phone](docs/screenshots/phone.png)
+
+### What wears out on testnet
+
+- **Resets.** Testnet is wiped a few times a year. Then run `npm run deploy`, commit `deployments/testnet.json` and publish again. Old card links stop working.
+- **Storage.** A card is kept for 120 days after its last step, so the page only offers dates within 90 days.
+- **Free XLM.** It comes from Stellar's friendbot, which limits how fast it answers. The test dollars and fund are our own stand-ins.
+- **Reading cards.** The page finds your cards by reading every card on the contract. That is fine for a test, and needs an indexer before there are thousands.
 
 ## Repository map
 
