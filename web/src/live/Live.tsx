@@ -135,9 +135,6 @@ function Welcome() {
             </>
           )}
         </p>
-        <p className="help">
-          <a href="#/try">Try without a wallet</a>
-        </p>
       </div>
     </main>
   )
@@ -286,7 +283,6 @@ function CardPage({ id, number }: { id: number; number: string }) {
   const needsSetup = on && role && role !== 'payer' && account && account.dollars === null
 
   const desk: Desk = {
-    live: true,
     rules,
     price,
     busy,

@@ -101,9 +101,6 @@ export function Landing() {
           <a className="button big" href="#/app" onClick={() => void connect()}>
             Connect wallet
           </a>
-          <a className="try" href="#/try">
-            Try without a wallet
-          </a>
         </div>
       </div>
 

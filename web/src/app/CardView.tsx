@@ -5,7 +5,6 @@ import { ContractCard, type CardFace } from '../ContractCard.tsx'
 import { art } from '../bits.tsx'
 import {
   actionsFor,
-  calendar,
   isOver,
   type Role,
   keyIsOut,
@@ -32,8 +31,6 @@ interface Props {
   card: Card
   /** Null when the person looking has no part in this card. */
   role: Role | null
-  /** Only the walkthrough lets you change sides. */
-  onRole?: (role: Role) => void
 }
 
 export function CardView(props: Props) {
@@ -56,7 +53,6 @@ export function CardView(props: Props) {
 
 function Stage({ card, time }: { card: Card; time: number }) {
   const desk = useDesk()
-  const days = calendar(card, desk.rules)
   const holder = desk.name(card.owner)
   const out = keyIsOut(card, time)
   const cashing = card.order !== null && !isOver(card)
@@ -68,7 +64,7 @@ function Stage({ card, time }: { card: Card; time: number }) {
   const face: CardFace = {
     number: `No. ${String(card.id).padStart(4, '0')}`,
     amount: dollarsText(card.amount),
-    line: lineOf(card, desk.live ? desk.date(card.due) : days.date(days.total)),
+    line: lineOf(card, desk.date(card.due)),
     rows: [
       ['Goods from', desk.name(card.supplier)],
       ['Owed by', desk.name(card.payer)],
@@ -150,43 +146,20 @@ function captionOf(card: Card, out: boolean, holder: string, payer: string, supp
 }
 
 function Days({ card, time }: { card: Card; time: number }) {
-  const { rules, price, live, date } = useDesk()
-  const days = calendar(card, rules)
-  const today = Math.min(days.day(time), days.total)
-  const late = Math.max(0, days.day(time) - days.total)
+  const { rules, price, date } = useDesk()
   const worth = Number(worthOf(card.shares, price.value)) / 1e7
   const years = Math.max(0, time - card.created) / (rules.daySecs * 365)
-  const earned = card.order === null && (
-    <span>
-      <b>+${(worth * (price.rateBps / 10_000) * years).toFixed(4)}</b> earned while locked
-    </span>
-  )
-  if (live) {
-    return (
-      <div className="days">
-        <p>
-          <span>
-            {time < card.due ? `${leftText(card.due - time)} left, until ${date(card.due)}` : `End date passed ${date(card.due)}`}
-          </span>
-          {earned}
-        </p>
-      </div>
-    )
-  }
   return (
     <div className="days">
-      <div className="ticks" aria-hidden="true">
-        {Array.from({ length: days.total }, (_, day) => (
-          <i key={day} className={day < today ? 'past' : ''} />
-        ))}
-      </div>
       <p>
         <span>
-          {late > 0
-            ? `${late} ${late === 1 ? 'day' : 'days'} past the end date`
-            : `Day ${today} of ${days.total}`}
+          {time < card.due ? `${leftText(card.due - time)} left, until ${date(card.due)}` : `End date passed ${date(card.due)}`}
         </span>
-        {earned}
+        {card.order === null && (
+          <span>
+            <b>+${(worth * (price.rateBps / 10_000) * years).toFixed(4)}</b> earned while locked
+          </span>
+        )}
       </p>
     </div>
   )
@@ -272,7 +245,7 @@ function Steps(props: Props & { time: number }) {
   const desk = useDesk()
   const { rules, busy } = desk
   const steps = role ? actionsFor(card, role, desk.holder(card), rules, time) : []
-  const move = desk.live ? nextMove(card, rules, time) : null
+  const move = nextMove(card, rules, time)
   if (desk.gate) {
     return (
       <section className="do" aria-label="What you can do">
@@ -314,7 +287,7 @@ function Steps(props: Props & { time: number }) {
               </button>
               <p>
                 {plain.note}
-                {step === 'sign' && desk.live && ` ${desk.referee(card)}`}
+                {step === 'sign' && ` ${desk.referee(card)}`}
               </p>
             </div>
           )
@@ -329,14 +302,9 @@ function Steps(props: Props & { time: number }) {
   )
 }
 
-/** Says why there is nothing to press, and who to be instead. */
-function Nothing({ card, role, onRole, time }: Props & { time: number }) {
+/** Says why there is nothing to press. */
+function Nothing({ card, role, time }: Props & { time: number }) {
   const desk = useDesk()
-  const holder = desk.holder(card)
-  const others: Role[] = ['supplier', 'payer', 'buyer', 'referee']
-  const other =
-    onRole &&
-    others.find((who) => who !== role && actionsFor(card, who, holder, desk.rules, time).length > 0)
   const words = isOver(card)
     ? 'This card is closed.'
     : !role
@@ -353,11 +321,6 @@ function Nothing({ card, role, onRole, time }: Props & { time: number }) {
   return (
     <div className="step">
       <p className="calm wrapany">{words}</p>
-      {other && !isOver(card) && (
-        <button className="button quiet" onClick={() => onRole(other)}>
-          Switch to {desk.you(other)}
-        </button>
-      )}
     </div>
   )
 }

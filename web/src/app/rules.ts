@@ -1,4 +1,4 @@
-import { State, dollarsText, type Card, type Extension, type Rules } from '../../../sdk/cards.ts'
+import { State, dollarsText, type Card, type Rules } from '../../../sdk/cards.ts'
 export type Role = 'payer' | 'supplier' | 'buyer' | 'referee'
 
 /** What anyone may do for this card right now. Null when there is nothing. */
@@ -19,38 +19,12 @@ export const isOver = (card: Card) => card.state >= State.Paid
 export const keyIsOut = (card: Card, now: number) =>
   card.state === State.Signed && card.order === null && now >= card.due
 
-/** Days people pick from. */
-export const TERMS = [7, 14, 30]
-export const EXTENSIONS: { label: string; value: Extension }[] = [
-  { label: 'None', value: { times: 0, days: 0, fee: 0n } },
-  { label: '7 days, once', value: { times: 1, days: 7, fee: 0n } },
-  { label: '15 days, once', value: { times: 1, days: 15, fee: 0n } },
-]
-
 export function moreTime(card: Card, span: (days: number) => string): string {
   const { times, days, fee } = card.extension
   if (times === 0) return 'None left'
   const often = times === 1 ? 'once' : `${times} times`
   return `${span(days)}, ${often}${fee > 0n ? `, ${dollarsText(fee)} each` : ''}`
 }
-
-/** A card's own calendar: it starts today, and one day takes `daySecs` seconds. */
-export function calendar(card: Pick<Card, 'created' | 'due'>, rules: Rules) {
-  const total = Math.max(1, Math.round((card.due - card.created) / rules.daySecs))
-  const start = card.due - total * rules.daySecs
-  return {
-    total,
-    progress: (now: number) => Math.min(1, Math.max(0, (now - start) / (card.due - start))),
-    day: (now: number) => Math.max(0, Math.floor((now - start) / rules.daySecs)),
-    date: (day: number) => dateText(card.created, day),
-  }
-}
-
-export const dateText = (from: number, days: number) =>
-  new Date((from + days * 86_400) * 1000).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-  })
 
 export function statusOf(card: Card, now: number): string {
   switch (card.state) {
@@ -127,14 +101,3 @@ export function actionsFor(card: Card, role: Role, holder: Role | null, rules: R
   if (isOver(card) && role === 'payer' && left) steps.push('claim_back')
   return steps
 }
-
-/** Steps worth a nudge to switch sides for. */
-export const PRESSING: Action[] = [
-  'sign',
-  'goods',
-  'accept_date',
-  'cash_out',
-  'buy',
-  'agree',
-  'decide',
-]

@@ -13,8 +13,6 @@ export interface Entry {
 
 /** What the card page needs to know about whoever is looking at it. */
 export interface Desk {
-  /** True for a connected wallet, false for the walkthrough with made-up people. */
-  live: boolean
   rules: Rules
   price: Price
   busy: string | null
