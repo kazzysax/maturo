@@ -6,8 +6,8 @@ You lock tokenized savings behind one signed deal. Pay in dollars by the end dat
 
 Built for Stellar Hacks: Full Orbit · Team @kazzysax · License MIT
 
-**Live app:** https://maturo-nine.vercel.app (Stellar testnet)
-**Mainnet version:** built and [tested](https://github.com/kazzysax/maturo/actions/runs/52385851586).
+**Live app:** https://maturo-nine.vercel.app (Stellar testnet)\
+**Mainnet version:** built and [tested](https://github.com/kazzysax/maturo/actions/runs/52385851586).\
 **Docs:** [Page by page](docs/USING.md) · [Architecture](docs/ARCHITECTURE.md) · [Judging](docs/JUDGING.md)
 
 [![CI](https://github.com/kazzysax/maturo/actions/workflows/ci.yml/badge.svg)](https://github.com/kazzysax/maturo/actions/workflows/ci.yml)
