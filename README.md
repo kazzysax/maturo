@@ -2,7 +2,7 @@
 
 **Contract cards on Stellar: get the goods or the work now, keep your savings, and pay by the date you both signed.**
 
-You lock tokenized savings behind one signed deal. Pay in dollars by the end date and every token comes back, with the interest it earned. If the date passes unpaid, the person you owe can cash out what is owed, or sell the card.
+You lock tokenized savings behind one signed deal. Pay in stables by the end date and every token comes back, with the interest it earned. If the date passes unpaid, the person you owe can cash out what is owed, or sell the card.
 
 Built for Stellar Hacks: Full Orbit · Team @kazzysax · License MIT
 
