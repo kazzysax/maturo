@@ -1,79 +1,137 @@
 {
   "app": "http://localhost:4173/",
-  "ran": "2026-12-28T22:37:57.870Z",
+  "ran": "2026-12-31T21:34:30.236Z",
   "wallet": "Test shim for the Freighter API, not the real extension",
-  "payer": "GDPKMXEJYWOJ3SUA4CC6U5UJNFPMP2PTVSJCCYDYZ2GAIAE7J6OW5QXK",
-  "link": "http://localhost:4173/#/card/9?n=INV-305260",
+  "payer": "GC5BBZSQ5ZY3WFOH5MUCRZMBLSDHF6IIX7BZRFKNMLZRA33MVN4ENF2U",
+  "buyer": "GAFEMJQUZJWKF3YESYY5MIWRRH76TUPQDJMU5OSZWILO7DXRQ62X4FH5",
+  "link": "http://localhost:4173/#/card/13?n=INV-311128",
+  "soldCard": "http://localhost:4173/#/card/14?n=INV-311128-2",
   "transactions": [
     {
       "card": 0,
-      "who": "GDPK…5QXK",
+      "who": "GC5B…NF2U",
       "what": "Allow test dollars (approve in Freighter)",
-      "hash": "ba1c29309a32fa916d6df9221ccc6f2a7e1a55dbb5fa8bd1627e2e224df4fa4a",
-      "at": 1798497273385
+      "hash": "5534583e95583e685a6d83066affe35f5d1981e1849244d01db187760a48da68",
+      "at": 1798752289186
     },
     {
       "card": 0,
-      "who": "GDPK…5QXK",
+      "who": "GC5B…NF2U",
       "what": "Join the stand-in fund (approve in Freighter)",
-      "hash": "3170291221f2b3055fb206f3de01e7aa201fbb09a957779d3984ac96b83cdbd9",
-      "at": 1798497277890
+      "hash": "70834908510c6073934d2dac7b3317488af61c45dcd8716acc6e00c79e2f8e2a",
+      "at": 1798752293725
     },
     {
       "card": 0,
-      "who": "GDPK…5QXK",
+      "who": "GC5B…NF2U",
       "what": "Take $1,000 test dollars (approve in Freighter)",
-      "hash": "06b3e6c490a916ecb330e9193cfd04260b591cca7c93f69afd33290417c36b5d",
-      "at": 1798497283711
+      "hash": "334ec571dd1a6df2b9202dc7077f4a3506f1ec8f2a02aaefbe0c75af909c067d",
+      "at": 1798752298251
     },
     {
       "card": 0,
-      "who": "GDPK…5QXK",
+      "who": "GC5B…NF2U",
       "what": "Take $1,000 test dollars (approve in Freighter)",
-      "hash": "e59450f1db02a528b8aa085c667cc9faf937c19fc6568f596017045d1ec24740",
-      "at": 1798497287489
+      "hash": "87f9a8d0b88276deb7a12adba5c7fb376b4a4df90bb85133053fe5e65a2882fa",
+      "at": 1798752303831
     },
     {
       "card": 0,
-      "who": "GDPK…5QXK",
+      "who": "GC5B…NF2U",
       "what": "Put $1,500 into the fund (approve in Freighter)",
-      "hash": "2138cf38a209478b183aa504a2d37e8ca6f47dec52ec8a7b682a08de8cd2c523",
-      "at": 1798497293741
+      "hash": "7a4f374ee9eeeaba492be9c5bc87a4d8417bc366586cdd89369e76b3fc6cbe63",
+      "at": 1798752308378
     },
     {
-      "card": 9,
-      "who": "GDPK…5QXK",
+      "card": 13,
+      "who": "GC5B…NF2U",
       "what": "Issued the card and locked the tokens",
-      "hash": "e70fd3cde6962c610f2a39e515346c4e05b0d42fdcfcddfb3bbdb13cc38825fa",
-      "at": 1798497323959
-    },
-    {
-      "card": 9,
-      "who": "GDPK…5QXK",
-      "what": "Confirmed the delivery",
-      "hash": "b7c1ecd042df3d4498d22ff82edbc251923b8e65c46063c5561e9509418d74ba",
-      "at": 1798497437676
-    },
-    {
-      "card": 9,
-      "who": "GDPK…5QXK",
-      "what": "Paid $500.00",
-      "hash": "7a2a8155915aba047bacaa1a3098b23b389d83f25c2414afdc8a228e1a994984",
-      "at": 1798497442859
+      "hash": "faee313f606320d460c705321a7566593e8e6eaf1d37aa059c74d0029df3ed93",
+      "at": 1798752318386
     },
     {
       "card": 0,
-      "who": "GC2B…IDMP",
+      "who": "GBUX…M65V",
       "what": "Allow test dollars (approve in Freighter)",
-      "hash": "e4e859e0d513ce8d6f639c25cb42108fa7c70fd3178b8f8eecbd5b063c03d8fe",
-      "at": 1798497418059
+      "hash": "d9ebe0e21d1a6ebc407d40487bfc0c188f16d1807d7c609c7a5862cf3b007dc5",
+      "at": 1798752333999
     },
     {
-      "card": 9,
-      "who": "GC2B…IDMP",
+      "card": 13,
+      "who": "GBUX…M65V",
       "what": "Signed the card",
-      "hash": "d7283c648ca87c43a75e73400ca192fec586d8af191b5cb722bfc8ff16307c04",
-      "at": 1798497429138
+      "hash": "b16efcf429401ba811455a5590fa004c150623e76d69d78ccb876e9e7dc8e300",
+      "at": 1798752338866
+    },
+    {
+      "card": 13,
+      "who": "GC5B…NF2U",
+      "what": "Confirmed the delivery",
+      "hash": "c04fd9147028efc5904ca858b97f3e8998d9d95545f6612b8fc4eb2432bd5944",
+      "at": 1798752353267
+    },
+    {
+      "card": 13,
+      "who": "GC5B…NF2U",
+      "what": "Paid $500.00",
+      "hash": "4bb80e453e16f564322552f4a0f3945a312f4f20a6118b2002098889d8f3fc06",
+      "at": 1798752359237
+    },
+    {
+      "card": 14,
+      "who": "GC5B…NF2U",
+      "what": "Issued the card and locked the tokens",
+      "hash": "88d126e557e4e74a837225526e02157f8b4b692b46abcec540dfac3ca9e2910f",
+      "at": 1798752378700
+    },
+    {
+      "card": 14,
+      "who": "GBUX…M65V",
+      "what": "Signed the card",
+      "hash": "7c9a7d07f8569699a4e111f5b2b2a2722414a5771c40a8889c43e705d14a008a",
+      "at": 1798752384241
+    },
+    {
+      "card": 14,
+      "who": "GBUX…M65V",
+      "what": "Offered the card for $495.00",
+      "hash": "97e4a5dd56b14935a6ccc4f1d99fc42ebbd2dea19b246832e54ef9712794d89b",
+      "at": 1798752793807
+    },
+    {
+      "card": 0,
+      "who": "GAFE…4FH5",
+      "what": "Allow test dollars (approve in Freighter)",
+      "hash": "e5c7c182bab975c711243e00a6d5f9fad66cfab1492b4030125a9fd369bb1815",
+      "at": 1798752803253
+    },
+    {
+      "card": 0,
+      "who": "GAFE…4FH5",
+      "what": "Take $1,000 test dollars (approve in Freighter)",
+      "hash": "ede590e1166dde4adb6f1a7bd588763368532bec143963ae8eadb1374d6ab615",
+      "at": 1798752808416
+    },
+    {
+      "card": 14,
+      "who": "GAFE…4FH5",
+      "what": "Bought the card for $495.00",
+      "hash": "e6bc53fe22ad9c98dad3bc77b6bfe4565e2e29cf20b3715ed18f81716977e505",
+      "at": 1798752823898
+    },
+    {
+      "card": 14,
+      "who": "GAFE…4FH5",
+      "what": "Used the key",
+      "hash": "e404ed26cb63053592121f822c88a146c02d9abfd6b7ac6c8061a7554b1ff659",
+      "at": 1798752829131
+    },
+    {
+      "card": 14,
+      "who": "GAFE…4FH5",
+      "what": "Carried the fund’s cash over",
+      "hash": "b06bc9ec3824d1b93bad5e8babb95da2c0a8be3c18fb6d2bc964ad3fe5b5c1ac",
+      "at": 1798752849108
     }
   ],
   "screenshots": [
@@ -92,6 +150,7 @@
     "evidence/wallet/desktop-my-cards.png",
     "evidence/wallet/phone-my-cards.png",
     "evidence/wallet/phone-draft.png",
+    "evidence/wallet/desktop-sold.png",
     "evidence/wallet/phone-fresh-device.png"
   ],
   "problems": []
