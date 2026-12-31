@@ -3,6 +3,8 @@
 # The Freighter extension is stood in for by a test shim that signs with throwaway keys.
 name: browser
 on:
+  push:
+    branches: [wallet-only]
   workflow_dispatch:
 permissions:
   contents: write
