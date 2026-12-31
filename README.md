@@ -52,7 +52,7 @@ On a computer, with Freighter on Testnet. Use one Freighter account for each per
 3. **Supplier:** open the link, press **Connect wallet**, **Set up my wallet to get paid**, then **Sign the card**.
 4. **Payer:** press **I have the goods**, then **Pay**. Every token comes back.
 
-To sell a card, give a second one an end date a few minutes ahead with **Pick a date**, sign it, and leave it unpaid. The supplier presses **Offer it**. A third account opens the link and presses **Connect wallet**, **Set up my wallet to get paid**, **Get $1,000 test dollars**, **Buy the card**, then **Use the key** and **Finish the payout**.
+To sell a card, give a second one an end date a few minutes ahead with **Pick a date**, sign it, and leave it unpaid. The supplier presses **Offer it**. A third account opens the link and presses **Connect wallet**, **Set up my wallet to get paid**, **Get $1,000 test stables**, **Buy the card**, then **Use the key** and **Finish the payout**.
 
 ## The problem
 

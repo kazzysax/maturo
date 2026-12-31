@@ -108,7 +108,7 @@ export function explain(error: unknown): string {
     const known = error.code === null ? undefined : CARD_ERRORS[error.code]
     if (known) return known
     if (/trustline|balance is not sufficient|#10\)|#13\)/.test(error.message)) {
-      return 'There are not enough test dollars in this wallet.'
+      return 'There are not enough test stables in this wallet.'
     }
     return 'The contract refused this step.'
   }

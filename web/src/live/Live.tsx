@@ -153,7 +153,7 @@ function Tokens() {
           <b>{account.exists ? (Number(account.xlm) / 1e7).toLocaleString('en-US', { maximumFractionDigits: 2 }) : '0'}</b>
         </p>
         <p>
-          <span>Test dollars</span>
+          <span>Test stables</span>
           <b>{account.dollars === null ? 'Not set up' : money(account.dollars)}</b>
         </p>
         <p>
@@ -172,7 +172,7 @@ function Tokens() {
         </a>
         {' · '}
         <a href={contractLink(network, deployment!.dollar)!} target="_blank" rel="noreferrer">
-          Test dollar
+          Test stable
         </a>
         {' · '}
         <a href={contractLink(network, deployment!.cards)!} target="_blank" rel="noreferrer">
@@ -289,8 +289,8 @@ function CardPage({ id, number }: { id: number; number: string }) {
     history: session.history,
     dollars: account?.dollars ?? 0n,
     getDollars: {
-      label: 'Get $1,000 test dollars',
-      none: 'You need test dollars to pay. This stands in for your income.',
+      label: 'Get $1,000 test stables',
+      none: 'You need test stables to pay. This stands in for your income.',
       run: () => void getDollars(),
     },
     now,
@@ -334,7 +334,7 @@ function CardPage({ id, number }: { id: number; number: string }) {
           Set up my wallet to get paid
         </button>
         <p>
-          Adds free test XLM for fees if your account is new, then asks you to allow test dollars in
+          Adds free test XLM for fees if your account is new, then asks you to allow test stables in
           Freighter. You need this before signing.
         </p>
       </div>

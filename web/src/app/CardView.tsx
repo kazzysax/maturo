@@ -220,7 +220,7 @@ const PLAIN: Partial<Record<Action, Plain>> = {
     label: 'Use the key',
     busy: 'Using the key',
     done: 'Used the key',
-    note: 'The fund turns just enough tokens into dollars and pays you shortly after.',
+    note: 'The fund turns just enough tokens into stables and pays you shortly after.',
     run: 'cashOut',
   },
   cancel_offer: {
@@ -458,7 +458,7 @@ function Buy({ card }: { card: Card }) {
         <button className="button" disabled={busy !== null} onClick={desk.getDollars.run}>
           {desk.getDollars.label}
         </button>
-        <p>This card is for sale at {dollarsText(price)}. You need that many test dollars to buy it.</p>
+        <p>This card is for sale at {dollarsText(price)}. You need that many test stables to buy it.</p>
       </div>
     )
   }

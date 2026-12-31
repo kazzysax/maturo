@@ -126,7 +126,7 @@ export function NewCard(props: { onMade: (id: number, number: string) => void })
         onChange={(e) => setSupplier(e.target.value)}
       />
       {show('supplier', supplier)}
-      <label htmlFor="amount">Amount in dollars</label>
+      <label htmlFor="amount">Amount in stables</label>
       <input
         id="amount"
         inputMode="decimal"

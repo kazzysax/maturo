@@ -7,7 +7,7 @@ const MOMENTS = [
   {
     picture: 'lock',
     title: 'Issue the card',
-    text: 'You need goods or a service and have no dollars today. You issue a card and lock fund tokens behind it, worth 2% more than the amount.',
+    text: 'You need goods or a service and have no stables today. You issue a card and lock fund tokens behind it, worth 2% more than the amount.',
   },
   {
     picture: 'goods',
@@ -17,7 +17,7 @@ const MOMENTS = [
   {
     picture: 'back',
     title: 'Pay by the date',
-    text: 'Pay in dollars, at once or in parts. After the last one the card closes, and every token comes back with its interest.',
+    text: 'Pay in stables, at once or in parts. After the last one the card closes, and every token comes back with its interest.',
   },
   {
     picture: 'key',
@@ -27,7 +27,7 @@ const MOMENTS = [
 ]
 
 const LINES = [
-  ['The amount', 'What is owed, in dollars. Anyone may pay it for you.'],
+  ['The amount', 'What is owed, in stables. Anyone may pay it for you.'],
   ['The end date', 'Until then nothing is sold, even if the fund’s price dips.'],
   ['What is behind it', 'Fund tokens, locked by the contract. Nobody can take them out early.'],
   ['More time', 'How long, and how often, is agreed on day one. Both sides sign to use it.'],
@@ -37,7 +37,7 @@ const LINES = [
 const KEY = [
   ['It works only after the end date.', 'Before that it does nothing, for anyone.'],
   ['It opens only what is owed.', 'If $300 of $500 is paid, it opens $200. The rest goes back.'],
-  ['It pays dollars, never tokens.', 'Real fund tokens can only be held by approved wallets.'],
+  ['It pays stables, never tokens.', 'Real fund tokens can only be held by approved wallets.'],
   ['It can be sold with the card.', 'A buyer pays the supplier at once, and waits for the fund.'],
 ]
 
@@ -95,7 +95,7 @@ export function Landing() {
             ))}
           </h1>
           <p>
-            For a business with savings on Stellar and no dollars today. A contract card puts those
+            For a business with savings on Stellar and no stables today. A contract card puts those
             savings behind your word, so your supplier can deliver.
           </p>
           <a className="button big" href="#/app" onClick={() => void connect()}>
@@ -197,7 +197,7 @@ export function Landing() {
           <div>
             <h3>What is a stand-in</h3>
             <p>
-              The fund and the dollars. Real funds only accept investors they have approved, so ours
+              The fund and the stables. Real funds only accept investors they have approved, so ours
               copies their rules: approved wallets, a rising price and a payout delay. One day lasts
               ten seconds, so interest grows much faster than real.
             </p>

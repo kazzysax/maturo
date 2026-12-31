@@ -14,4 +14,4 @@ You need the [Freighter](https://www.freighter.app) extension on a computer, set
 
 **Paying.** The payer presses **I have the goods** after delivery, and **Pay** when ready.
 
-**The key.** When the end date passes unpaid, the supplier can press **Use the key**, or name a price and press **Offer it**. The buyer opens the same link, presses **Connect wallet**, **Set up my wallet to get paid** and **Get $1,000 test dollars**, then **Buy the card**. After **Use the key**, **Finish the payout** brings the dollars over.
+**The key.** When the end date passes unpaid, the supplier can press **Use the key**, or name a price and press **Offer it**. The buyer opens the same link, presses **Connect wallet**, **Set up my wallet to get paid** and **Get $1,000 test stables**, then **Buy the card**. After **Use the key**, **Finish the payout** brings the dollars over.

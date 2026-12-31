@@ -311,16 +311,16 @@ const basics = (have: Account): Step[] => [
     : [['Getting test XLM for fees', (who: Wallet) => app!.chain.fund(who.publicKey())] as Step]),
   ...(have.dollars !== null
     ? []
-    : [['Allow test dollars (approve in Freighter)', (who: Wallet) => app!.chain.trust(who, app!.asset)] as Step]),
+    : [['Allow test stables (approve in Freighter)', (who: Wallet) => app!.chain.trust(who, app!.asset)] as Step]),
 ]
 
 /** Enough to be paid: an account with fees, and permission to hold test dollars. */
 export const getReady = () => runSteps(basics, 'Your wallet is ready to be paid.')
 
-const faucet: Step = ['Take $1,000 test dollars (approve in Freighter)', (who) => app!.faucet(who)]
+const faucet: Step = ['Take $1,000 test stables (approve in Freighter)', (who) => app!.faucet(who)]
 
 export const getDollars = () =>
-  runSteps((have) => [...basics(have), faucet], `You received ${dollarsText(1_000n * DOLLAR)} test dollars.`)
+  runSteps((have) => [...basics(have), faucet], `You received ${dollarsText(1_000n * DOLLAR)} test stables.`)
 
 /** Everything a payer needs: fees, test dollars, and fund tokens to lock behind a card. */
 export const getTestTokens = () =>
