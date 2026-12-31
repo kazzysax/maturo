@@ -1,27 +1,66 @@
 # Maturo
 
-**Get the goods or the work now, keep your savings, and pay by the date you both signed.**
+**A contract card on Stellar: get the goods or the work now, keep your savings, and pay by the date you both signed.**
 
-Maturo is a contract card on Stellar. The person who owes locks tokenized savings behind one signed deal. They pay in dollars by the end date and every token comes back, with the interest it earned. If the date passes unpaid, the key to the tokens goes to the person they owe.
+The person who owes locks tokenized savings behind one signed deal. They pay in dollars by the end date and every token comes back, with the interest it earned. If the date passes unpaid, the key to the tokens goes to the person they owe, who can cash out what is owed or sell the card.
+
+It is for anyone who will have stablecoins later: a shop buying stock, a client hiring a freelancer, a team paying a builder.
 
 Built for Stellar Hacks: Full Orbit · Team @kazzysax · License MIT · Runs on testnet, with test money only
 
 [![CI](https://github.com/kazzysax/maturo/actions/workflows/ci.yml/badge.svg)](https://github.com/kazzysax/maturo/actions/workflows/ci.yml)
 
-**Live app:** https://maturo-nine.vercel.app (testnet; first-time wallet setup takes about a minute)
+| | |
+|---|---|
+| Live app | https://maturo-nine.vercel.app (testnet) |
+| Mainnet version | [`mainnet` branch](https://github.com/kazzysax/maturo/tree/mainnet), built and not deployed |
+| Docs | [Architecture](docs/ARCHITECTURE.md) · [Page by page](docs/USING.md) · [Judging](docs/JUDGING.md) |
 
-**Use it with your own wallet** (on the `wallet` branch until it is merged): install [Freighter](https://www.freighter.app) on a computer, switch it to Testnet, press **Connect wallet**, then **Get test tokens**. Draft a card with your supplier's address, send them the link, and pay when you're ready. **Try without a wallet** plays the same card with made-up people.
-
-**Judges, start here.** No install: open [one real payment](https://stellar.expert/explorer/testnet/tx/4c2508321f6d75be04b8f0cf8d2a1fd3e5d84e424dcf767e33e98cc40c80b8ba), where Ada's last $300 and all her tokens move in one transaction. With Node 22.18: `npm install && npm run verify` checks that the code on testnet is the code in this repo.
-
-[Results](#results) · [Your criteria](#how-it-meets-the-criteria) · [Verify it yourself](#verify-it-yourself) · [What is real and what is not](#what-is-real-and-what-is-not-yet) · [Run it](#run-it)
+**Start here:** open the [live app](https://maturo-nine.vercel.app), press **Try without a wallet**, and play every side of one card. No install and no sign-up. Or open [one real payment](https://stellar.expert/explorer/testnet/tx/4c2508321f6d75be04b8f0cf8d2a1fd3e5d84e424dcf767e33e98cc40c80b8ba), where Ada's last $300 and all her tokens move in one transaction.
 
 ![The front page: get the goods now, keep your savings, pay by the date you both signed](docs/screenshots/front-page.png)
+*The front page: connect Freighter, or try it without a wallet.*
 
-| Both sides signed | The date passed unpaid | Paid in full |
-|---|---|---|
-| ![A signed card, with the tokens behind it](docs/screenshots/card.png) | ![The supplier holds the key](docs/screenshots/key.png) | ![A paid card, with its tokens back](docs/screenshots/paid.png) |
-| The supplier sees the tokens are there, then delivers. | The supplier uses the key, or sells the card. | Every token goes back, with its interest. |
+> Your savings stand behind your word. They are not sold to pay the bill, and nothing is sold before the date you signed.
+
+> **What it means for a pharmacy:** Ada needs $500 of medicine today. She has no stablecoins to pay with, and she won't sell tokens that are still earning. She locks about $510 of fund tokens behind a card, her supplier signs and hands over the medicine, and she pays by the date. Every token comes back.
+
+## What only Maturo does
+
+- **One signed deal, with no loan and no pool.** The savings the payer already holds are the guarantee ([the contract](contracts/cards/src/lib.rs), checked December 31, 2026).
+- **Nothing is sold before the end date, even if the price dips** ([`the_key_does_nothing_before_the_end_date`](contracts/cards/src/test.rs), passed in [CI on December 28, 2026](https://github.com/kazzysax/maturo/actions/workflows/ci.yml)).
+- **An unpaid card can be sold.** A buyer paid $495 for a $500 card on the live app and then collected $500 ([`aa6a501d`](https://stellar.expert/explorer/testnet/tx/aa6a501d424c6e7dccd67c98a6234be31bbf712ea66a81a956bc9c2ee2795cf9), December 31, 2026).
+- **Nobody has an admin key.** The card contract has no owner, no pause and no upgrade ([`CBENULM3YTDHOTNGX3L4Y5V2P3C6ONS4GYVE7D7KNDISPRGJLRZVKGXB`](https://stellar.expert/explorer/testnet/contract/CBENULM3YTDHOTNGX3L4Y5V2P3C6ONS4GYVE7D7KNDISPRGJLRZVKGXB)).
+
+## Check it yourself
+
+On the [live app](https://maturo-nine.vercel.app), with no wallet. One day lasts 10 seconds, so a 7 day card ends in just over a minute.
+
+1. Press **Try without a wallet**, then **Make the test wallets**.
+2. As Ada, issue a card with a **7 days** end date.
+3. Switch to **Udi Medical Supply** and press **Sign the card**.
+4. Wait until the card says the date passed unpaid.
+5. Still as Udi, under **Use the key**, find **Or sell the card for** and press **Offer it**.
+6. Switch to **Chidi** and press **Buy the card for $495.00**, then **Use the key**.
+
+Every step leaves a **Proof** link to the transaction on testnet.
+
+![A signed card, with the tokens behind it](docs/screenshots/card.png)
+*Both sides signed: the supplier can see the tokens are there.*
+
+![The date passed unpaid: the supplier can use the key, or type a price and offer the card](docs/screenshots/key.png)
+*The date passed unpaid. This is where a card is sold: **Or sell the card for**, on the supplier's side.*
+
+![A paid card, with its tokens back](docs/screenshots/paid.png)
+*Paid in full: every token is back with the payer.*
+
+**With your own wallet:** on a computer, install [Freighter](https://www.freighter.app), switch it to Testnet, press **Connect wallet**, then **Get test tokens** (first-time setup takes about a minute). Draft a card with your supplier's address, send them the link, and pay when you're ready.
+
+### Selling a card to someone else
+
+A card can be sold only after its end date has passed unpaid. The holder names a price, up to what is still owed. A buyer pays it, the dollars go straight to the seller, and the buyer takes the seller's place: the key, and the money still owed.
+
+**There is no marketplace.** Cards for sale are not listed anywhere. With your own wallet, the seller sends the buyer the link to the card's page, and the buyer sees the **Buy** button there.
 
 ## Results
 
@@ -32,7 +71,7 @@ On testnet, `npm run demo` plays six cards to six endings and stops if a number 
 | She pays in time, in two parts | Gets $500 | Gets every token back, with its interest | [`b9cb60ea`](https://stellar.expert/explorer/testnet/tx/b9cb60ea0f0d70bb6ce2bdbe859b1bf50f783a09246ac8c43f8a8aeb0cc6351a) → [`8a6e117b`](https://stellar.expert/explorer/testnet/tx/8a6e117b809c5f42d147195b4c7e697a7009538db7a221a4d2fc97f163b0fb03) → [`a44e150e`](https://stellar.expert/explorer/testnet/tx/a44e150ef02fa29561b2ed3bc24d533920b2e7288a6ab6e4883a3063f2772dca) → [`b4c744fb`](https://stellar.expert/explorer/testnet/tx/b4c744fb5c1b14bb60c1e4800fb3266ea0b014a8af9870e31fdefce83a0c89e0) → [`4c250832`](https://stellar.expert/explorer/testnet/tx/4c2508321f6d75be04b8f0cf8d2a1fd3e5d84e424dcf767e33e98cc40c80b8ba) |
 | She needs more time | Signs 10 more days, then gets $500 | Gets every token back | [`61cd0153`](https://stellar.expert/explorer/testnet/tx/61cd0153f3d340acebdffd0f19aee03b03aad36fca8f95ebcdc413a9b2c9db11) → [`8d33e2e4`](https://stellar.expert/explorer/testnet/tx/8d33e2e41abf8683b585f174c6ab3efa625e9bef66beebb7f0bc1490898031f8) → [`a37789ee`](https://stellar.expert/explorer/testnet/tx/a37789eeb9fd020b37817de1878cbdcb176ddb88ccabc7c801f355518d380330) |
 | She doesn't pay | Uses the key and gets $500 | Gets the rest back | [`b4ce989b`](https://stellar.expert/explorer/testnet/tx/b4ce989b5dcf1b0c728ffdd2515ab29b5c0e359aa16a25bf5406f37fe7868311) → [`c9f97de5`](https://stellar.expert/explorer/testnet/tx/c9f97de5f59356ab96b145c6e880dc2b08e2e33ac06ce1b8c6b2f9cc3b571a85) |
-| She doesn't pay, and the supplier can't wait | Sells the card for $495 at once | Gets the rest back. The buyer gets $500 | [`d7a47a07`](https://stellar.expert/explorer/testnet/tx/d7a47a07eb0af63167eeb348497ba38e0b5b39217bf8dac535980b97a49c7127) → [`267b6002`](https://stellar.expert/explorer/testnet/tx/267b6002d5b45ac67430b44837ed05d2901cd917c18f139d1856dd5584f16d1f) → [`3be9bcfd`](https://stellar.expert/explorer/testnet/tx/3be9bcfd9d6c9cf29e6425cdf5a60f52ccce519416990d379e9caf28b5fad292) |
+| She doesn't pay, and the supplier can't wait | Sells the card to a buyer for $495 | Gets the rest back. The buyer gets $500 | [`d7a47a07`](https://stellar.expert/explorer/testnet/tx/d7a47a07eb0af63167eeb348497ba38e0b5b39217bf8dac535980b97a49c7127) → [`267b6002`](https://stellar.expert/explorer/testnet/tx/267b6002d5b45ac67430b44837ed05d2901cd917c18f139d1856dd5584f16d1f) → [`3be9bcfd`](https://stellar.expert/explorer/testnet/tx/3be9bcfd9d6c9cf29e6425cdf5a60f52ccce519416990d379e9caf28b5fad292) |
 | Part of the order never came | Gets the $300 the referee decides | Gets the other tokens back | [`1221d63e`](https://stellar.expert/explorer/testnet/tx/1221d63ed3a19093dec2a7e46e1810f02d94322257a0822c2eabb9fbd4b7dda5) → [`be9c9818`](https://stellar.expert/explorer/testnet/tx/be9c9818ebea1826a6afea87920524a2984fdaaebe67b81deffd987151964e6f) → [`aa64edc8`](https://stellar.expert/explorer/testnet/tx/aa64edc8e3f88a627355fdc8b0bbc3274c282182170e87b7e16535950d379f73) |
 | The fund loses 10% | Gets all there is, then the rest from her | Still owes what the tokens could not cover | [`46195657`](https://stellar.expert/explorer/testnet/tx/46195657c770e1dbe5fb8138b6b1840638fd578e3a5f819004ab805e4d3d0ad1) → [`0e01ad7d`](https://stellar.expert/explorer/testnet/tx/0e01ad7deca8497b5ccf786965932aea57f58c62804c16d2a12c29456920a233) → [`5d7d4536`](https://stellar.expert/explorer/testnet/tx/5d7d453644400cf24900983cf5d5027dca4842b1b8260a75f36e172872658f53) |
 
@@ -83,18 +122,90 @@ stateDiagram-v2
 - It opens only what is still owed.
 - It pays dollars and never tokens, because real fund tokens can only be held by approved wallets.
 
-## How it meets the criteria
+## Tech stack and how it connects
 
-| You score | What to look at |
-|---|---|
-| **Working product** (30) | [Results](#results) above. `npm run dev` lets you press the buttons yourself. `npm run verify` ties the code here to the code on the network |
-| **Innovation** (25) | Savings stand behind one signed deal, with no loan and no pool. The unpaid card can be sold, but only after the end date. [How it compares](docs/COMPARISON.md) with other projects on Stellar |
-| **Market fit** (25) | [Who it is for](#the-problem): people who hold tokenized savings and have a bill to pay later. Nobody outside the team uses it yet |
-| **Code quality** (20) | 48 contract tests, [no server](#architecture), one file that talks to the fund, and [the reasons behind the design](docs/DECISIONS.md) |
+| Layer | Tool | What it does here | Where |
+|---|---|---|---|
+| Network | Stellar testnet | Runs the contracts and keeps every signature and payment | [sdk/networks.ts](sdk/networks.ts) |
+| Contracts | Rust, `soroban-sdk` 30.1.0 | The card, with its dates, key, sale, dispute and refunds | [contracts/cards](contracts/cards) |
+| Fund | Rust, `soroban-sdk` 30.1.0 | A stand-in with approved holders, a rising price, a payout delay and a freeze switch | [contracts/fund](contracts/fund) |
+| Dollar | Stellar Asset Contract | The test dollar that bills are paid in | [sdk/deploy.ts](sdk/deploy.ts) |
+| Contract tools | Stellar CLI 30.1.0 | Builds the contracts, and lets you fetch the code on the network to compare | [scripts/build-contracts.sh](scripts/build-contracts.sh) |
+| Contract tests | `cargo test`, Clippy, rustfmt | 42 tests for the card and 6 for the fund, with the linter's warnings as errors | [contracts/cards/src/test.rs](contracts/cards/src/test.rs) |
+| Kit | TypeScript 7, `@stellar/stellar-sdk` 17.5 | Builds, tries, signs and sends each step, and turns contract errors into plain words | [sdk](sdk) |
+| Web page | React 19, Vite 8 | Shows the card, the coins behind it and only what this person can do now | [web/src](web/src) |
+| Wallet | Freighter API 6 | Lets people sign with their own wallet | [web/src/live/wallet.ts](web/src/live/wallet.ts) |
+| Scripts | Node 22.18, which runs TypeScript as it is | Deploy, demo and verify, with no build step | [scripts](scripts) |
+| Browser check | `playwright-core` 1.66 | Presses the real buttons against testnet and takes the pictures above | [scripts/browser.ts](scripts/browser.ts) |
+| Checks | GitHub Actions | Tests every push to `main`, and records testnet runs into the repo | [.github/workflows](.github/workflows) |
+| Pictures | Blender, from Python | The coins, the key and the lock | [art](art) |
 
-## Verify it yourself
+The web page and `npm run demo` call the same TypeScript kit. The kit builds each step, tries it without sending, has Freighter or a test key sign it, and sends it to Stellar testnet. The card contract holds the locked tokens and asks the fund for the price and the cash. Dollars move as a Stellar asset.
+
+Two contracts, one TypeScript kit, one web page. There is no server and no database, so there is nothing of ours to trust in between.
+
+```mermaid
+flowchart LR
+    page["Web page<br/>Freighter, or four test wallets"] --> kit["TypeScript kit<br/>build, dry run, sign, send"]
+    demo["npm run demo"] --> kit
+    kit --> rpc["Stellar testnet"]
+    rpc --> cards["Card contract<br/>holds the locked tokens"]
+    cards -->|"price, lock, cash out"| fund["Stand-in fund"]
+    cards -->|"payments and sales"| dollar["Test dollar"]
+    fund -->|"pays out dollars"| dollar
+```
+
+`fund.rs` is the only file that talks to the fund, so a real fund needs its own version of that one file. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and the reasons in [docs/DECISIONS.md](docs/DECISIONS.md).
+
+One card, from issue to sale:
+
+```mermaid
+sequenceDiagram
+    participant A as Ada (payer)
+    participant S as Udi (supplier)
+    participant B as Chidi (buyer)
+    participant C as Card contract
+    participant F as Fund
+    A->>C: issue the card
+    C->>F: move about $510 of her tokens into the contract
+    S->>C: sign, then hand over the goods
+    Note over A,C: the end date passes unpaid
+    S->>C: offer the card for $495
+    B->>C: buy
+    C->>S: $495 of Chidi's dollars
+    B->>C: use the key
+    C->>F: redeem just enough tokens
+    F-->>C: dollars, after the payout delay
+    C->>B: $500
+    C->>A: the tokens that are left
+```
+
+## Why it needs Stellar
+
+A written promise with savings behind it only works if neither side can touch the savings alone. That is the contract's job. The supplier can read the lock before they deliver, and after they sign, Ada can only get her tokens back by paying, by agreeing with the supplier, or through the referee.
+
+| What Stellar gives | What Maturo does with it | Where |
+|---|---|---|
+| Soroban contracts | Hold the tokens of each card, and move them only by its rules | [contracts/cards/src/lib.rs](contracts/cards/src/lib.rs) |
+| `require_auth` | Each step asks for the signature of the person it belongs to | [contracts/cards/src/lib.rs](contracts/cards/src/lib.rs) |
+| Stellar Asset Contract | The dollar is a normal Stellar asset that the contract is given by address, so USDC fits the same place | [contracts/cards/src/lib.rs](contracts/cards/src/lib.rs), [sdk/deploy.ts](sdk/deploy.ts) |
+| Contract calls between contracts | The card asks the fund for its price, for cash and for the payout | [contracts/cards/src/fund.rs](contracts/cards/src/fund.rs) |
+| Calls that may fail (`try_`) | If the fund freezes a payer, the supplier still gets paid and the change waits on the card | [contracts/cards/src/fund.rs](contracts/cards/src/fund.rs) |
+| Ledger time | Nobody can move the end date alone, us included | [contracts/cards/src/lib.rs](contracts/cards/src/lib.rs) |
+| Storage that is renewed on use | Each step on a card keeps it on the network for another 120 days | [contracts/cards/src/store.rs](contracts/cards/src/store.rs) |
+| Contract events | Each issue, signature, new date, sale, dispute and closing leaves a public record | [contracts/cards/src/types.rs](contracts/cards/src/types.rs) |
+| Dry runs before sending | The page shows why a step would be refused, in plain words, before anyone pays a fee | [sdk/chain.ts](sdk/chain.ts) |
+
+## Verifiability
 
 Nothing here asks you to trust us. No row needs a wallet, a key or a sign-up.
+
+| Claim | How to check it | Proof | Read on |
+|---|---|---|---|
+| Six endings work on testnet | `npm run demo` | [42 transactions, 15 checks](evidence/testnet-demo.json) | Dec 26, 2026 |
+| A card can be sold on the live app | Open the four transactions | offer [`2aa2bd04`](https://stellar.expert/explorer/testnet/tx/2aa2bd04c91870f5fcf332d10d6f36d9c53d2e11bb220cc36f68e09f5b940612) → buy [`aa6a501d`](https://stellar.expert/explorer/testnet/tx/aa6a501d424c6e7dccd67c98a6234be31bbf712ea66a81a956bc9c2ee2795cf9) → key [`2f2ef81f`](https://stellar.expert/explorer/testnet/tx/2f2ef81f884254e3d37267027dedd0e7a9fecf992405e83c6db7d4c0f51c4675) → payout [`983b9457`](https://stellar.expert/explorer/testnet/tx/983b9457627724be741aaefb05e155390fb2fdc8cb6d7d6afd0956d4b7000e48) | Dec 31, 2026 |
+| The live card contract runs this code | Open the contract and compare the hash with [SHA256SUMS](contracts/wasm/SHA256SUMS) | [`CBENULM3YTDHOTNGX3L4Y5V2P3C6ONS4GYVE7D7KNDISPRGJLRZVKGXB`](https://stellar.expert/explorer/testnet/contract/CBENULM3YTDHOTNGX3L4Y5V2P3C6ONS4GYVE7D7KNDISPRGJLRZVKGXB), `8141ba67…094b0bb1` | Dec 31, 2026 |
+| The rules hold | `npm test` | [48 contract tests in CI](https://github.com/kazzysax/maturo/actions/workflows/ci.yml) | Dec 28, 2026 |
 
 | Do this | What it proves | Needs |
 |---|---|---|
@@ -114,18 +225,7 @@ sha256sum onchain.wasm
 
 The [CI run](https://github.com/kazzysax/maturo/actions/workflows/ci.yml) on every push to `main` checks the format, runs the linter with warnings as errors, runs all 48 tests, and builds the web page. The [testnet run](evidence/testnet-demo.json) was made and [saved](https://github.com/kazzysax/maturo/commit/5be5d4b) by a [workflow](.github/workflows/testnet.yml), not typed by hand.
 
-## What is real and what is not yet
-
-| Part | Here | What mainnet needs |
-|---|---|---|
-| Card contract | Real, in [contracts/cards](contracts/cards) | An outside audit |
-| Fund | A stand-in we wrote, in [contracts/fund](contracts/fund). It has approved holders, a rising price, a payout delay and a freeze switch, like real ones | An agreement with a real fund, and its approval of the card contract |
-| Dollars | A test dollar we issue | USDC, or the stablecoin the fund pays in |
-| Time | One fund day lasts 8 seconds in the demo and 10 on the web page | Real working days |
-| People | Your own Freighter wallet, or made-up people in the walkthrough | Business checks, done by the fund |
-| Law | Not needed for test money | A lawyer's view on holding tokens as a guarantee, notice before a sale, and buying unpaid cards |
-
-**Mainnet:** nothing is deployed there. A version for tokens that move freely, such as USTRY, is on the [mainnet branch](https://github.com/kazzysax/maturo/tree/mainnet). It passed its [checks on December 28, 2026](https://github.com/kazzysax/maturo/actions/runs/52385851586), on testnet and on a copy of mainnet. It is still being tested: it has not been run with real money, and it gets an outside audit before real users. The results on this page are for `main`.
+**Not measured:** the real Freighter extension has not been tested here, only a stand-in for it ([record](evidence/wallet/run.json)). A sale between two connected wallets has not been tried. Nothing has been run with real money. The commands above were not run again on December 31.
 
 ## Live on testnet
 
@@ -135,42 +235,9 @@ The [CI run](https://github.com/kazzysax/maturo/actions/workflows/ci.yml) on eve
 | Stand-in fund | [`CAD5SZ4PQ6QO36IOKB7TM6RXQXU44JVZWNIZZRXLH7PD2RED3JTMNMQO`](https://stellar.expert/explorer/testnet/contract/CAD5SZ4PQ6QO36IOKB7TM6RXQXU44JVZWNIZZRXLH7PD2RED3JTMNMQO) | `38b8da333ebbdcd4…` |
 | Test dollar | [`CBNMPFFJD52B2PCSSFB7VG6Y2S6ALM4O5A5E2OOTHUFHACUIZWVVZFL7`](https://stellar.expert/explorer/testnet/contract/CBNMPFFJD52B2PCSSFB7VG6Y2S6ALM4O5A5E2OOTHUFHACUIZWVVZFL7) | Stellar's own asset contract |
 
-Deployed on December 26, 2026. The full hashes are in [contracts/wasm/SHA256SUMS](contracts/wasm/SHA256SUMS), and each deployment transaction is in [deployments/testnet.json](deployments/testnet.json). Nothing is on Stellar mainnet. The web page is hosted at https://maturo-nine.vercel.app. There is no video.
+Deployed on December 26, 2026. The full hashes are in [contracts/wasm/SHA256SUMS](contracts/wasm/SHA256SUMS), and each deployment transaction is in [deployments/testnet.json](deployments/testnet.json). Nothing is on Stellar mainnet. The web page is hosted at https://maturo-nine.vercel.app.
 
-## Why it needs Stellar
-
-A written promise with savings behind it only works if neither side can touch the savings alone. That is the contract's job. The supplier can read the lock before they deliver, and after they sign, Ada can only get her tokens back by paying, by agreeing with the supplier, or through the referee.
-
-| What Stellar gives | What Maturo does with it | Where |
-|---|---|---|
-| Soroban contracts | Hold the tokens of each card, and move them only by its rules | [contracts/cards/src/lib.rs](contracts/cards/src/lib.rs) |
-| `require_auth` | Each step asks for the signature of the person it belongs to | [contracts/cards/src/lib.rs](contracts/cards/src/lib.rs) |
-| Stellar Asset Contract | The dollar is a normal Stellar asset that the contract is given by address, so USDC fits the same place | [contracts/cards/src/lib.rs](contracts/cards/src/lib.rs), [sdk/deploy.ts](sdk/deploy.ts) |
-| Contract calls between contracts | The card asks the fund for its price, for cash and for the payout | [contracts/cards/src/fund.rs](contracts/cards/src/fund.rs) |
-| Calls that may fail (`try_`) | If the fund freezes a payer, the supplier still gets paid and the change waits on the card | [contracts/cards/src/fund.rs](contracts/cards/src/fund.rs) |
-| Ledger time | Nobody can move the end date alone, us included | [contracts/cards/src/lib.rs](contracts/cards/src/lib.rs) |
-| Storage that is renewed on use | Each step on a card keeps it on the network for another 120 days | [contracts/cards/src/store.rs](contracts/cards/src/store.rs) |
-| Contract events | Each issue, signature, new date, sale, dispute and closing leaves a public record | [contracts/cards/src/types.rs](contracts/cards/src/types.rs) |
-| Dry runs before sending | The page shows why a step would be refused, in plain words, before anyone pays a fee | [sdk/chain.ts](sdk/chain.ts) |
-
-## Architecture
-
-Two contracts, one TypeScript kit, one web page. There is no server and no database, so there is nothing of ours to trust in between.
-
-```mermaid
-flowchart LR
-    page["Web page<br/>four test wallets"] --> kit["TypeScript kit<br/>build, dry run, sign, send"]
-    demo["npm run demo"] --> kit
-    kit --> rpc["Stellar testnet"]
-    rpc --> cards["Card contract<br/>holds the locked tokens"]
-    cards -->|"price, lock, cash out"| fund["Stand-in fund"]
-    cards -->|"payments and sales"| dollar["Test dollar"]
-    fund -->|"pays out dollars"| dollar
-```
-
-`fund.rs` is the only file that talks to the fund, so a real fund needs its own version of that one file. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and the reasons in [docs/DECISIONS.md](docs/DECISIONS.md).
-
-## Who holds which key
+## Where trust sits
 
 | Who | Can | Can never |
 |---|---|---|
@@ -182,7 +249,7 @@ flowchart LR
 | The fund's company | Approve holders, set the price, and freeze a holder | Change a card, or the date on it |
 | Us, who wrote it | Nothing. The card contract has no owner, no pause and no upgrade. On testnet we also run the stand-in fund | Move, freeze or change any card |
 
-## What the contract refuses
+**What the contract refuses**
 
 The four marked with a star are also tried on testnet by `npm run demo`, which stops if one of them works.
 
@@ -202,6 +269,29 @@ The four marked with a star are also tried on testnet by `npm run demo`, which s
 
 All of them are in [contracts/cards/src/test.rs](contracts/cards/src/test.rs).
 
+## How it meets the criteria
+
+| You score | What to look at |
+|---|---|
+| **Working product** (30) | [Results](#results) above. `npm run dev` lets you press the buttons yourself. `npm run verify` ties the code here to the code on the network |
+| **Innovation** (25) | Savings stand behind one signed deal, with no loan and no pool. The unpaid card can be sold, but only after the end date. [How it compares](docs/COMPARISON.md) with other projects on Stellar |
+| **Market fit** (25) | [Who it is for](#the-problem): people who hold tokenized savings and have a bill to pay later. Nobody outside the team uses it yet |
+| **Code quality** (20) | 48 contract tests, [no server](#tech-stack-and-how-it-connects), one file that talks to the fund, and [the reasons behind the design](docs/DECISIONS.md) |
+
+## What is real and what is not yet
+
+| Part | Here | What mainnet needs |
+|---|---|---|
+| Card contract | Real, in [contracts/cards](contracts/cards) | An outside audit |
+| Fund | A stand-in we wrote, in [contracts/fund](contracts/fund). It has approved holders, a rising price, a payout delay and a freeze switch, like real ones | An agreement with a real fund, and its approval of the card contract |
+| Dollars | A test dollar we issue | USDC, or the stablecoin the fund pays in |
+| Time | One fund day lasts 8 seconds in the demo and 10 on the web page | Real working days |
+| People | Your own Freighter wallet (tested with a stand-in for the extension), or made-up people in the walkthrough | Business checks, done by the fund |
+| Selling a card | Works in the contract and the web page. No marketplace: the buyer needs the card's link | A place to find buyers |
+| Law | Not needed for test money | A lawyer's view on holding tokens as a guarantee, notice before a sale, and buying unpaid cards |
+
+**Mainnet:** nothing is deployed there. A version for tokens that move freely, such as USTRY, is on the [mainnet branch](https://github.com/kazzysax/maturo/tree/mainnet). It passed its [checks on December 28, 2026](https://github.com/kazzysax/maturo/actions/runs/52385851586), on testnet and on a copy of mainnet. It is still being tested: it has not been run with real money, and it gets an outside audit before real users. The results on this page are for `main`.
+
 ## Run it
 
 You need Node 22.18 or newer. There are no environment variables to set and no keys to make.
@@ -220,6 +310,7 @@ npm test            # 48 contract tests, needs Rust
 Add `-- --local` to `demo` or `deploy` to use a Stellar network on your own computer. [AGENTS.md](AGENTS.md) says how to start one, and [docs/USING.md](docs/USING.md) goes through the web page, page by page.
 
 ![Issuing a card, signing it, holding the key and being paid, on a phone](docs/screenshots/phone.png)
+*The same card on a phone.*
 
 ### What wears out on testnet
 
@@ -262,23 +353,6 @@ art/              the 3D pictures, made in Blender from code
 
 </details>
 
-## Tech stack
-
-| Layer | Tool | What it does here | Where |
-|---|---|---|---|
-| Network | Stellar testnet | Runs the contracts and keeps every signature and payment | [sdk/networks.ts](sdk/networks.ts) |
-| Contracts | Rust, `soroban-sdk` 30.1.0 | The card, with its dates, key, sale, dispute and refunds | [contracts/cards](contracts/cards) |
-| Fund | Rust, `soroban-sdk` 30.1.0 | A stand-in with approved holders, a rising price, a payout delay and a freeze switch | [contracts/fund](contracts/fund) |
-| Dollar | Stellar Asset Contract | The test dollar that bills are paid in | [sdk/deploy.ts](sdk/deploy.ts) |
-| Contract tools | Stellar CLI 30.1.0 | Builds the contracts, and lets you fetch the code on the network to compare | [scripts/build-contracts.sh](scripts/build-contracts.sh) |
-| Contract tests | `cargo test`, Clippy, rustfmt | 42 tests for the card and 6 for the fund, with the linter's warnings as errors | [contracts/cards/src/test.rs](contracts/cards/src/test.rs) |
-| Kit | TypeScript 7, `@stellar/stellar-sdk` 17.5 | Builds, tries, signs and sends each step, and turns contract errors into plain words | [sdk](sdk) |
-| Web page | React 19, Vite 8 | Shows the card, the coins behind it and only what this person can do now | [web/src](web/src) |
-| Scripts | Node 22.18, which runs TypeScript as it is | Deploy, demo and verify, with no build step | [scripts](scripts) |
-| Browser check | `playwright-core` 1.66 | Presses the real buttons against testnet and takes the pictures above | [scripts/browser.ts](scripts/browser.ts) |
-| Checks | GitHub Actions | Tests every push to `main`, and records testnet runs into the repo | [.github/workflows](.github/workflows) |
-| Pictures | Blender, from Python | The coins, the key and the lock | [art](art) |
-
 ## Known limits
 
 - A supplier who cashes out waits for the fund, which is one to three working days in real life. The card says so before anyone signs.
@@ -286,6 +360,7 @@ art/              the 3D pictures, made in Blender from code
 - On a real fund, its company can freeze or take back tokens. The contract waits when that happens and cannot prevent it.
 - The contract can't see a delivery. If the payer says something is wrong, both sides must agree or the referee must decide.
 - The code has not been audited. Don't put real money in it.
+- Cards for sale are not listed anywhere. The seller has to find the buyer.
 
 ## Earlier work and credits
 
