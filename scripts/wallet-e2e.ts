@@ -157,7 +157,6 @@ await see(supplier, 'Your wallet is ready to be paid.')
 await press(supplier, 'Sign the card')
 await see(supplier, /Both sides have signed/)
 await picture(supplier, 'phone-signed')
-await show(supplier, 'phone')
 
 await see(payer, /Both sides have signed/)
 await press(payer, 'I have the goods')
