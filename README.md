@@ -37,7 +37,7 @@ Built for Stellar Hacks: Full Orbit · Team @kazzysax · License MIT
 |---|---|---|
 | **Issue** | Name the supplier, the amount and the end date | About $510 of fund tokens are locked behind a $500 card |
 | **Sign** | The supplier signs and delivers | You can no longer take the tokens back on your own |
-| **Pay** | Pay in dollars, at once or in parts | Every token comes back, with its interest |
+| **Pay** | Pay in stables, at once or in parts | Every token comes back, with its interest |
 | **Key** | Nothing, if you paid. Otherwise the supplier takes over after the end date | They cash out what is owed, and the rest is yours |
 | **Sell** | The supplier names a price for an unpaid card | A buyer pays at once and takes over the key |
 
@@ -62,7 +62,7 @@ Ada runs a pharmacy. She needs $500 of medicine today, and she has no stables. S
 |---|---|
 | A shop buying from its usual supplier | Gets the goods now, and pays from its own sales |
 | A client hiring a freelancer | Shows the money is there before the work starts, and keeps it earning until the work is due |
-| A crypto team paying a builder | Pays in dollars on the agreed date without selling its tokens first |
+| A crypto team paying a builder | Pays in stables on the agreed date without selling its tokens first |
 | The person who gets paid | Can see the guarantee on the network, and doesn't need to trust the payer |
 
 Real-world assets on Stellar [passed $6 billion on December 17, 2026](https://stellar.org/blog/foundation-news/stellar-2026-year-in-review), up from $869 million when the year began. A card lets savings like these back a bill while they go on earning.
@@ -72,7 +72,7 @@ Real-world assets on Stellar [passed $6 billion on December 17, 2026](https://st
 - **Neither side can touch the savings alone.** A Soroban contract holds the tokens of each card and moves them only by its rules.
 - **Every step is signed by the person it belongs to.** `require_auth` checks it on the network.
 - **Nobody can move the end date.** The contract reads ledger time.
-- **The dollar is a normal Stellar asset,** so USDC fits the same place.
+- **The stable is a normal Stellar asset,** so USDC fits the same place.
 - **A frozen payer cannot block the supplier.** Calls to the fund may fail without failing the card.
 
 ## Architecture
@@ -88,8 +88,8 @@ flowchart LR
     kit --> rpc["Stellar testnet"]
     rpc --> cards["Card contract<br/>holds the locked tokens"]
     cards -->|"price, lock, cash out"| fund["Stand-in fund"]
-    cards -->|"payments and sales"| dollar["Test dollar"]
-    fund -->|"pays out dollars"| dollar
+    cards -->|"payments and sales"| dollar["Test stable"]
+    fund -->|"pays out stables"| dollar
 ```
 
 The kit builds each step, tries it without sending, has Freighter sign it and sends it to Stellar testnet. `fund.rs` is the only file that talks to the fund. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -121,10 +121,10 @@ sequenceDiagram
     Note over A,C: the end date passes unpaid
     S->>C: offer the card for $495
     B->>C: buy
-    C->>S: $495 of Chidi's dollars
+    C->>S: $495 of Chidi's stables
     B->>C: use the key
     C->>F: redeem just enough tokens
-    F-->>C: dollars, after the payout delay
+    F-->>C: stables, after the payout delay
     C->>B: $500
     C->>A: the tokens that are left
 ```
@@ -137,7 +137,7 @@ stateDiagram-v2
     Issued --> Signed: supplier signs
     Issued --> Cancelled: Ada takes it back
     Signed --> Signed: part paid, or more time
-    Signed --> Paid: paid in dollars
+    Signed --> Paid: paid in stables
     Signed --> Stopped: something is wrong
     Stopped --> Split: they agree, or the referee decides
     Signed --> KeyOut: end date passes unpaid
@@ -153,7 +153,7 @@ stateDiagram-v2
 |---|---|---|
 | Card contract | [`CBENULM3YTDHOTNGX3L4Y5V2P3C6ONS4GYVE7D7KNDISPRGJLRZVKGXB`](https://stellar.expert/explorer/testnet/contract/CBENULM3YTDHOTNGX3L4Y5V2P3C6ONS4GYVE7D7KNDISPRGJLRZVKGXB) | `8141ba67e66effa6…` |
 | Stand-in fund | [`CAD5SZ4PQ6QO36IOKB7TM6RXQXU44JVZWNIZZRXLH7PD2RED3JTMNMQO`](https://stellar.expert/explorer/testnet/contract/CAD5SZ4PQ6QO36IOKB7TM6RXQXU44JVZWNIZZRXLH7PD2RED3JTMNMQO) | `38b8da333ebbdcd4…` |
-| Test dollar | [`CBNMPFFJD52B2PCSSFB7VG6Y2S6ALM4O5A5E2OOTHUFHACUIZWVVZFL7`](https://stellar.expert/explorer/testnet/contract/CBNMPFFJD52B2PCSSFB7VG6Y2S6ALM4O5A5E2OOTHUFHACUIZWVVZFL7) | Stellar's own asset contract |
+| Test stable | [`CBNMPFFJD52B2PCSSFB7VG6Y2S6ALM4O5A5E2OOTHUFHACUIZWVVZFL7`](https://stellar.expert/explorer/testnet/contract/CBNMPFFJD52B2PCSSFB7VG6Y2S6ALM4O5A5E2OOTHUFHACUIZWVVZFL7) | Stellar's own asset contract |
 
 Deployed on December 26, 2026. Hashes are in [SHA256SUMS](contracts/wasm/SHA256SUMS) and each deployment transaction in [testnet.json](deployments/testnet.json).
 
@@ -229,7 +229,7 @@ All tests are in [test.rs](contracts/cards/src/test.rs).
 |---|---|---|
 | Card contract | Real | An outside audit |
 | Fund | A stand-in we wrote, with approved holders, a rising price, a payout delay and a freeze switch | A real fund, and its approval of the card contract |
-| Dollars | A test dollar we issue | USDC, or what the fund pays in |
+| Stables | A test stable we issue | USDC, or what the fund pays in |
 | Time on the fund | One fund day lasts 10 seconds | Real working days |
 | Wallet | Freighter. Our browser test uses a stand-in for the extension | The same |
 
@@ -240,7 +240,7 @@ All tests are in [test.rs](contracts/cards/src/test.rs).
 | Network | Stellar testnet | Runs the contracts and keeps every signature and payment | [sdk/networks.ts](sdk/networks.ts) |
 | Contracts | Rust, `soroban-sdk` 30.1.0 | The card, with its dates, key, sale, dispute and refunds | [contracts/cards](contracts/cards) |
 | Fund | Rust, `soroban-sdk` 30.1.0 | A stand-in with approved holders, a rising price, a payout delay and a freeze switch | [contracts/fund](contracts/fund) |
-| Dollar | Stellar Asset Contract | The test dollar that bills are paid in | [sdk/deploy.ts](sdk/deploy.ts) |
+| Stable | Stellar Asset Contract | The test stable that bills are paid in | [sdk/deploy.ts](sdk/deploy.ts) |
 | Contract tools | Stellar CLI 30.1.0 | Builds the contracts, and lets you fetch the code on the network to compare | [scripts/build-contracts.sh](scripts/build-contracts.sh) |
 | Contract tests | `cargo test`, Clippy, rustfmt | 42 tests for the card and 6 for the fund, with the linter's warnings as errors | [contracts/cards/src/test.rs](contracts/cards/src/test.rs) |
 | Kit | TypeScript 7, `@stellar/stellar-sdk` 17.5 | Builds, tries, signs and sends each step, and turns contract errors into plain words | [sdk](sdk) |
