@@ -125,7 +125,7 @@ function captionOf(card: Card, out: boolean, holder: string, payer: string, supp
       return `${payer} has signed and locked the tokens. ${capital(supplier)} has not signed yet.`
     case State.Signed:
       if (card.order !== null) return `${holder} used the key. The fund is paying out just enough.`
-      if (out) return `The date passed unpaid. ${holder} holds the key.`
+      if (out) return `The date passed unpaid. ${holder} ${holder === 'You' ? 'hold' : 'holds'} the key.`
       if (!card.goodsOk) return `Both sides have signed. ${capital(supplier)} can deliver.`
       return `Delivered. ${payer}’s tokens stay locked and keep earning.`
     case State.Disputed:
@@ -452,6 +452,16 @@ function Buy({ card }: { card: Card }) {
   const desk = useDesk()
   const { busy } = desk
   const price = card.ask!
+  if (desk.dollars < price) {
+    return (
+      <div className="step">
+        <button className="button" disabled={busy !== null} onClick={desk.getDollars.run}>
+          {desk.getDollars.label}
+        </button>
+        <p>This card is for sale at {dollarsText(price)}. You need that many test dollars to buy it.</p>
+      </div>
+    )
+  }
   return (
     <div className="step">
       <button
