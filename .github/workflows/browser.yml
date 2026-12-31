@@ -1,14 +1,17 @@
-# Started by hand from the Actions tab. Presses the real buttons on the web page, against
-# the contracts on Stellar testnet, and commits the pictures it took.
+# Started by hand from the Actions tab. Presses the real buttons on the built web page with
+# connected wallets, against the contracts on Stellar testnet, and commits what it saw.
+# The Freighter extension is stood in for by a test shim that signs with throwaway keys.
 name: browser
 on:
+  push:
+    branches: [wallet-only]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,15 +19,17 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run build
       - run: |
-          npx vite --port 5173 --host 127.0.0.1 &
-          for i in $(seq 20); do curl -sf http://127.0.0.1:5173 > /dev/null && break; sleep 1; done
-          npm run browser
-      - name: Keep the pictures
+          npx vite preview --port 4173 --strictPort &
+          for i in $(seq 20); do curl -sf http://localhost:4173 > /dev/null && break; sleep 1; done
+          npm run wallet-e2e
+      - name: Keep the pictures and the record
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/screenshots
-          git commit -m "evidence(web): take the pictures on testnet"
+          git add docs/screenshots evidence/wallet
+          git commit -m "evidence(web): play a payment and a sale with connected wallets on testnet" || exit 0
           git pull --rebase
           git push

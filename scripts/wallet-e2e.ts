@@ -1,4 +1,5 @@
-// Plays one card with two connected wallets on the built app, on testnet.
+// Plays two cards on the built app, on testnet, with connected wallets: one is paid on time,
+// and one passes its end date and is sold to a third wallet. Takes about ten minutes.
 // The Freighter extension is stood in for by a shim that signs with throwaway keys. The shim is
 // injected by this test only and is not part of the app.
 // Needs `npm run build && npx vite preview --port 4173` running, and Chrome.
@@ -14,6 +15,9 @@ const { passphrase } = NETWORKS.testnet
 const chrome = process.env.CHROME
 const browser: Browser = await chromium.launch(chrome ? { executablePath: chrome } : { channel: 'chrome' })
 const shots: string[] = []
+/** The pictures the README shows: one screen each, not the whole page. */
+const docs = 'docs/screenshots'
+mkdirSync(docs, { recursive: true })
 const problems: string[] = []
 
 interface Fake {
@@ -69,10 +73,14 @@ const picture = async (page: Page, file: string) => {
   const wide = await page.evaluate('document.documentElement.scrollWidth - innerWidth')
   if (Number(wide) > 0) problems.push(`${file}: the page scrolls sideways by ${wide}px`)
 }
+const show = async (page: Page, file: string) => {
+  await page.waitForTimeout(9000)
+  await page.screenshot({ path: `${docs}/${file}.png` })
+}
 const history = async (page: Page) =>
   (await page.evaluate(
     `JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('maturo:history:'))) ?? '[]')`,
-  )) as { what: string; hash: string; who: string }[]
+  )) as { what: string; hash: string; who: string; at: number }[]
 
 const payerKey: Fake = { key: Keypair.random(), network: passphrase, refuse: false }
 const supplierKey: Fake = { key: Keypair.random(), network: passphrase, refuse: false }
@@ -82,6 +90,7 @@ console.log('payer', payerKey.key.publicKey(), '\nsupplier', supplierKey.key.pub
 const bare = await person('bare', 1440, 900, null)
 await bare.goto(url)
 await picture(bare, 'desktop-front')
+await show(bare, 'front-page')
 await bare.getByRole('link', { name: 'Connect wallet' }).first().click()
 await bare.goto(`${url}#/app`)
 await press(bare, 'Connect wallet')
@@ -148,6 +157,7 @@ await see(supplier, 'Your wallet is ready to be paid.')
 await press(supplier, 'Sign the card')
 await see(supplier, /Both sides have signed/)
 await picture(supplier, 'phone-signed')
+await show(supplier, 'phone')
 
 await see(payer, /Both sides have signed/)
 await press(payer, 'I have the goods')
@@ -155,6 +165,7 @@ await see(payer, /Delivered\./)
 await press(payer, /^Pay$/)
 await see(payer, 'Paid in full')
 await picture(payer, 'desktop-paid')
+await show(payer, 'paid')
 await see(supplier, 'Paid in full')
 await picture(supplier, 'phone-paid')
 
@@ -166,6 +177,59 @@ await picture(payer, 'phone-my-cards')
 await payer.getByRole('link', { name: 'Draft a card' }).click()
 await payer.getByLabel('Amount in dollars').fill('100')
 await picture(payer, 'phone-draft')
+
+// The second card: it passes its end date unpaid, and the supplier sells it.
+const sellerKey: Fake = { key: supplierKey.key, network: passphrase, refuse: false }
+const buyerKey: Fake = { key: Keypair.random(), network: passphrase, refuse: false }
+console.log('buyer', buyerKey.key.publicKey())
+await payer.setViewportSize({ width: 1440, height: 900 })
+await payer.goto(`${url}#/app`)
+await payer.getByRole('link', { name: 'Draft a card' }).click()
+await payer.getByLabel('Supplier’s wallet address').fill(sellerKey.key.publicKey())
+await payer.getByLabel('Amount in dollars').fill('500')
+await payer.getByText('Pick a date', { exact: true }).click()
+const due = await payer.evaluate<string>(
+  `(() => { const d = new Date(Date.now() + 7 * 60000); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16) })()`,
+)
+await payer.getByLabel('Due date and time').fill(due)
+await payer.getByLabel('Invoice number').fill(`${invoice}-2`)
+await press(payer, 'Sign and issue the card')
+await payer.getByLabel(/Send this link/).waitFor()
+const second = await payer.getByLabel(/Send this link/).inputValue()
+console.log('second link', second)
+
+const seller = await person('seller', 1440, 900, sellerKey)
+await seller.goto(second)
+await press(seller, 'Connect wallet')
+await press(seller, 'Sign the card')
+await see(seller, /Both sides have signed/)
+await see(payer, /Both sides have signed/)
+await show(payer, 'card')
+await seller.getByText(/You hold the key/).first().waitFor({ timeout: 600_000 })
+console.log('the end date passed')
+await show(seller, 'key')
+await press(seller, 'Offer it')
+await see(seller, 'Take it off sale')
+
+const buyer = await person('buyer', 1440, 900, buyerKey)
+await buyer.goto(second)
+await press(buyer, 'Connect wallet')
+await press(buyer, 'Set up my wallet to get paid')
+await press(buyer, 'Get $1,000 test dollars')
+await buyer.getByRole('button', { name: 'Buy the card for $495.00' }).waitFor()
+await show(buyer, 'sale')
+await press(buyer, 'Buy the card for $495.00')
+await press(buyer, 'Use the key')
+for (let tries = 0; ; tries++) {
+  await buyer.waitForTimeout(20_000)
+  const done = await buyer.getByText('Paid in full').count()
+  if (done) break
+  if (tries === 8) throw new Error('The fund did not pay out')
+  const finish = buyer.getByRole('button', { name: 'Finish the payout' })
+  if (await finish.isEnabled().catch(() => false)) await finish.click()
+}
+console.log('the buyer collected')
+await picture(buyer, 'desktop-sold')
 
 // Cards come from the network: a browser that has never seen this wallet still lists them.
 const elsewhere = await person('elsewhere', 390, 844, supplierKey)
@@ -183,8 +247,10 @@ const record = {
   ran: new Date().toISOString(),
   wallet: 'Test shim for the Freighter API, not the real extension',
   payer: payerKey.key.publicKey(),
+  buyer: buyerKey.key.publicKey(),
   link,
-  transactions: [...(await history(payer)).reverse(), ...(await history(supplier)).reverse()],
+  soldCard: second,
+  transactions: (await Promise.all([payer, supplier, seller, buyer].map(history))).flat().sort((a, b) => a.at - b.at),
   screenshots: shots,
   problems,
 }

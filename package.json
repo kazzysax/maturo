@@ -11,7 +11,6 @@
     "demo": "node scripts/demo.ts",
     "deploy": "node scripts/deploy.ts",
     "verify": "node scripts/verify.ts",
-    "browser": "node scripts/browser.ts",
     "wallet-e2e": "node scripts/wallet-e2e.ts",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
