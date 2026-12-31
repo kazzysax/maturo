@@ -2,7 +2,7 @@
 
 **Contract cards on Stellar: get the goods or the work now, keep your savings, and pay by the date you both signed.**
 
-You lock tokenized savings behind one signed deal. Pay in stables by the end date and every token comes back, with the interest it earned. If the date passes unpaid, the person you owe can cash out what is owed, or sell the card.
+You have no stables today. Your savings are in tokenized assets that can take time to sell, and you won't sell them because they earn yield. So you lock them behind one signed deal. Pay in stables by the end date and every token comes back, with the interest it earned. If the date passes unpaid, the person you owe can cash out what is owed, or sell the card.
 
 Built for Stellar Hacks: Full Orbit · Team @kazzysax · License MIT
 
@@ -56,7 +56,7 @@ To sell a card, give a second one an end date a few minutes ahead with **Pick a 
 
 ## The problem
 
-Ada runs a pharmacy. She needs $500 of medicine today. Her money is in a tokenized fund that earns interest, and she has no dollars. She could sell the savings and lose the interest, or borrow against them and pay for the loan. With a card she does neither.
+Ada runs a pharmacy. She needs $500 of medicine today, and she has no stables. She has saved up tokenized assets, but they can take time to sell, and she won't sell them while they earn yield. She could borrow against them and pay for the loan. With a card she neither sells nor borrows.
 
 | Who it is for | What the card does for them |
 |---|---|
