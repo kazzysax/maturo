@@ -8,7 +8,7 @@ Two contracts, one TypeScript kit, one web page. There is no server and no datab
 
 **The kit** (`sdk`) builds, signs and sends transactions, and turns contract errors into plain sentences. The demo and the web page share it, so what you see in the browser is what the demo proves.
 
-**The web page** (`web`) makes four test wallets in your browser and reads the network every few seconds.
+**The web page** (`web`) connects your Freighter wallet and reads the network every few seconds. It never holds a key.
 
 ## Who may call what
 
